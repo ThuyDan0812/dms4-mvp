@@ -998,6 +998,7 @@
     justify-content: space-between;
     gap: 10px;
   }
+
   .veto-card.avoid {
     background: var(--red-soft);
     border-color: var(--red);
@@ -1488,11 +1489,6 @@
   .invite-actions{justify-content:flex-start}
   .qr-frame{width:120px;flex:none;display:grid;justify-items:center;gap:4px;padding:8px;background:#fff;border:1.5px solid var(--ink);border-radius:10px}
   .qr-frame img{width:100px;height:100px;object-fit:contain}
-  .qr-frame #inviteQrCode{width:100px;height:100px;display:grid;place-items:center;overflow:hidden;background:#fff}
-  .qr-frame #inviteQrCode canvas,.qr-frame #inviteQrCode img{width:100px!important;height:100px!important;max-width:100%;max-height:100%;image-rendering:pixelated}
-  .room-live-status{margin:10px 0 12px;padding:8px 10px;border:1px dashed #bda987;border-radius:8px;background:#fff9e9;color:var(--ink-muted);font-size:12px;font-weight:800}
-  .room-live-status.error{border-color:var(--red);background:var(--red-soft);color:var(--red)}
-  .room-live-status.connected{border-color:#7a9d45;background:#eff7df;color:#39551b}
   .qr-frame small,.invite-copy label,.diet-choice span{font-weight:800}
   .invite-copy{display:grid;gap:8px;flex:1;min-width:0}
   .invite-copy input,.manual-food-fields input{width:100%;min-width:0;padding:11px;border:1.5px solid var(--ink);border-radius:9px;background:#fff}
@@ -1519,6 +1515,7 @@
   .rank-food-thumb{width:58px;height:52px;object-fit:cover;border-radius:8px}
   .winner-place-details{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0;padding:14px;background:#fff;border:1.5px solid var(--ink);border-radius:12px}
   .dance-gif{display:block;width:min(52vw,190px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 14px;border-radius:12px;background:#080808}
+  .mobile-live-status{display:none}
   .vote-wait-panel{min-height:65svh;display:flex;flex-direction:column;justify-content:center;text-align:center}
   .shared-dish-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;margin-bottom:10px}
   .shared-dish-row>img{width:74px;height:68px;object-fit:cover;border-radius:8px}
@@ -1535,6 +1532,13 @@
     html,body{min-width:320px;overflow-x:hidden}
     .bento-shell{display:block;width:100%;max-width:none;padding:8px 10px calc(24px + env(safe-area-inset-bottom))}
     .bento-left-stack,.bento-footer,.combo-stepper,.guide-btn{display:none!important}
+    .mobile-live-status{display:block;margin:0 0 9px;padding:8px 11px;background:var(--white);border:1.5px solid var(--ink);border-radius:13px;box-shadow:2px 2px 0 var(--ink)}
+    .live-status-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+    .live-status-heading span{font-variant-numeric:tabular-nums;color:var(--red);font-weight:800}
+    .live-status-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+    .live-status-metrics>div{display:flex;align-items:baseline;gap:4px}
+    .live-status-metrics b{font:700 17px var(--font-display)}
+    .live-status-metrics small{font-size:10px;color:var(--ink-muted);font-weight:700}
     .bento-header{margin-bottom:10px;border-radius:14px}
     .header-stripe-top{height:5px}
     .header-inner{padding:8px 12px}
@@ -1564,8 +1568,7 @@
     .participant-chip{padding:6px 9px;font-size:12px}
     .invite-actions{display:grid;grid-template-columns:1fr;justify-items:center;gap:10px}
     .qr-frame{width:148px;padding:7px}
-    .qr-frame #inviteQrCode{width:130px;height:130px}
-    .qr-frame #inviteQrCode canvas,.qr-frame #inviteQrCode img{width:130px!important;height:130px!important}
+    .qr-frame img{width:130px;height:130px}
     .invite-copy{width:100%;grid-template-columns:minmax(0,1fr) auto;align-items:center}
     .invite-copy label,.invite-copy input,#inviteCopyStatus{grid-column:1/-1}
     .invite-copy .btn{grid-column:1/-1;width:100%;min-height:46px}
@@ -1665,6 +1668,15 @@
         </div>
       </div>
     </header>
+
+    <section class="mobile-live-status" id="mobileLiveStatus" aria-live="polite" aria-label="Live room status">
+      <div class="live-status-heading"><strong>Phòng đang hoạt động</strong><span id="mobileLiveRoomCode">------</span></div>
+      <div class="live-status-metrics">
+        <div><b id="mobileLivePeopleCount">1</b><small>người</small></div>
+        <div><b id="mobileLiveDishCount">0</b><small>món</small></div>
+        <div><b id="mobileLiveVotedCount">0/4</b><small>đã chọn</small></div>
+      </div>
+    </section>
 
     <!-- LEFT COLUMN: PROMO BOARD & ORDER TRAY RECEIPT -->
     <aside class="bento-left-stack" aria-label="Core promise and active session tray">
@@ -1769,8 +1781,7 @@
           <div class="home-invite-panel">
             <div class="invite-topline"><strong id="homeParticipantCount">0 people joined</strong><span id="homeRoomCodeBadge" class="stage-pill-badge">Room · ------</span></div>
             <div id="homeParticipantChips" class="participant-chips"></div>
-            <div id="roomLiveStatus" class="room-live-status" role="status" aria-live="polite">Đang kết nối phòng...</div>
-            <div class="invite-actions"><div class="qr-frame"><div id="inviteQrCode" aria-label="QR code to join this room"></div><small>Quét để tham gia</small></div><div class="invite-copy"><label for="inviteLinkInput">Link phòng</label><input id="inviteLinkInput" type="text" readonly><button type="button" class="btn btn-secondary" id="copyInviteLinkBtn">Sao chép link</button><span id="inviteCopyStatus" aria-live="polite"></span></div></div>
+            <div class="invite-actions"><div class="qr-frame"><img id="inviteQrImage" alt="Mã QR vào phòng"><small>Quét để tham gia</small></div><div class="invite-copy"><label for="inviteLinkInput">Link phòng</label><input id="inviteLinkInput" type="text" readonly><button type="button" class="btn btn-secondary" id="copyInviteLinkBtn">Sao chép link</button><span id="inviteCopyStatus" aria-live="polite"></span><small id="qrHostWarning" class="hidden"></small></div></div>
           </div>
 
           <div class="home-how" aria-label="How it works">
@@ -1793,9 +1804,9 @@
               <div>
                 <span class="combo-num-tag">Mode 02 · Join Code</span>
                 <h3>Online Room</h3>
-                <p>Create a shared room and invite everyone with the QR code or join link. Participants and anonymous votes update across phones.</p>
+                <p>A short join code previews how people could join without names. This MVP simulates the room on one device; live phone-to-phone sync is not connected.</p>
               </div>
-              <strong style="font-size:13px;color:var(--red);">Live room · QR invite</strong>
+              <strong style="font-size:13px;color:var(--red);">For a room-code demo</strong>
             </button>
           </div>
 
@@ -1819,13 +1830,13 @@
           </div>
 
           <div id="onlinePrivacyDisclosure" class="notice-box hidden">
-            <strong>Online Room:</strong> Participants join through this room link. Live sync requires the Supabase setup supplied with this updated project; private ballots are aggregated before they are shown.
+            <strong>Online Room Preview:</strong> This single-file MVP does not connect to a server or sync ballots across phones. The room board uses simulated anonymous activity; no registration is needed.
           </div>
 
           <div id="step1Error" class="inline-feedback hidden" role="alert"></div>
 
           <div class="stage-actions">
-            <span style="font-size:13px;font-weight:700;color:var(--ink-muted);">Share the QR or room link with your group.</span>
+            <span style="font-size:13px;font-weight:700;color:var(--ink-muted);">Sample Online Room code available: <strong>VETO24</strong></span>
             <button type="button" class="btn btn-primary" id="startDecisionBtn">Bắt đầu →</button>
           </div>
         </div>
@@ -1895,7 +1906,7 @@
         <div id="step3View" class="hidden">
           <div class="stage-head"><div><span class="stage-kicker">Step 4 · Đang chờ</span><h2>Chờ mọi người thêm món</h2><p class="stage-sub">Danh sách chung sẽ mở khi mọi người hoàn tất.</p></div><span class="stage-pill-badge" id="shortlistCountBadge">0 món</span></div>
           <div id="collectionWaitPanel" class="collection-wait-panel">
-            <img class="dance-gif" src="./assets/chikpanzee-dance.gif" alt="Chikpanzee đang nhảy múa"><h2>Chờ mọi người thêm món</h2><p id="contributionCountText">1 / 4 người đã thêm món</p><div class="wait-progress"><span id="contributionProgress"></span></div><p class="wait-caption">Danh sách chung sẽ mở khi mọi người hoàn tất.</p><button type="button" class="btn btn-primary hidden" id="reviewSharedShortlistBtn">Xem danh sách món →</button>
+            <div class="dance-mascot" role="img" aria-label="Mascot đang nhảy múa">🐵🪩</div><h2>Chờ mọi người thêm món</h2><p id="contributionCountText">1 / 4 người đã thêm món</p><div class="wait-progress"><span id="contributionProgress"></span></div><p class="wait-caption">Danh sách chung sẽ mở khi mọi người hoàn tất.</p><button type="button" class="btn btn-primary hidden" id="reviewSharedShortlistBtn">Xem danh sách món →</button>
           </div>
           <div id="sharedShortlistPanel" class="hidden">
             <div id="groupReviewList" class="final-shortlist-list"></div>
@@ -1936,7 +1947,7 @@
              ========================================================= -->
         <div id="step5View" class="hidden">
           <div class="vote-wait-panel">
-            <img class="dance-gif" src="./assets/chikpanzee-dance.gif" alt="Chikpanzee đang nhảy múa">
+            <div class="dance-mascot" role="img" aria-label="Mascot đang nhảy múa">🐵🪩</div>
             <h2>Chờ mọi người chốt món</h2>
             <p id="voteWaitCount">1 / 4 người đã gửi lựa chọn</p>
             <div class="wait-progress"><span id="voteWaitProgress"></span></div>
@@ -1983,12 +1994,12 @@
             <div class="live-room-board"><div class="live-room-heading"><strong>Live room pulse</strong><span>Most declined · HP falls with each veto</span></div><div id="liveRoomBoard" aria-live="polite"></div></div>
 
             <div class="notice-box">
-              Live room: only anonymous dish totals and HP are shared. Individual choices remain private, and the final ranking appears after everyone submits.
+              Online room demo: the live board shows anonymous totals only. Individual choices stay private; partial totals are not shown as a final result.
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
               <button type="button" class="btn btn-secondary" id="openMyOnlineBallotBtn">Submit from my phone</button>
-              <button type="button" class="btn btn-primary" id="simulateNextMemberBtn" style="display:none" aria-hidden="true" tabindex="-1">Simulate live update</button>
+              <button type="button" class="btn btn-primary" id="simulateNextMemberBtn">Simulate live update</button>
               <button type="button" class="btn btn-ghost" id="cancelStalledRoomBtn">Cancel / mark incomplete</button>
             </div>
           </div>
@@ -1996,7 +2007,8 @@
           <!-- Incomplete Room Failure State -->
           <div id="incompleteRoomNotice" class="handoff-cover hidden" style="background:var(--red-soft);border-color:var(--red);">
             <div style="display:inline-block;background:var(--red);color:#FFFFFF;padding:4px 12px;border-radius:4px;font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">
-              Incomplete-Status Notice            </div>
+              Incomplete-Status Notice
+            </div>
             <h3>Room closed before all ballots were submitted</h3>
             <p style="max-width:520px;margin:0 auto 16px;font-size:14.5px;">
               Partial results are never revealed as a completed group decision. Start a new round or switch to Pass-and-Play.
@@ -2169,8 +2181,6 @@
     </div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -2320,6 +2330,11 @@ function syncOrderTray() {
 
   $("#recCandidateCount").textContent = `${state.selectedCandidateIds.size} options`;
   $("#recProgressCount").textContent = `${state.ballots.length} of ${state.groupSize}`;
+  const mobileCode=$("#mobileLiveRoomCode"),mobilePeople=$("#mobileLivePeopleCount"),mobileDishes=$("#mobileLiveDishCount"),mobileVotes=$("#mobileLiveVotedCount");
+  if(mobileCode)mobileCode.textContent=state.roomCode||"------";
+  if(mobilePeople)mobilePeople.textContent=String(state.joinedCount||1);
+  if(mobileDishes)mobileDishes.textContent=String(state.selectedCandidateIds.size);
+  if(mobileVotes)mobileVotes.textContent=state.ballots.length+"/"+state.groupSize;
 
   $$("[data-step-ind]").forEach(tab => {
     const s = +tab.dataset.stepInd;
@@ -2522,12 +2537,6 @@ $("#dishSearchInput").addEventListener("input", () => {
   }, 500);
 });
 
-$("#unlockDiscoveryBtn").onclick = () => { $("#plusPlanPreview").classList.toggle("hidden"); };
-$("#tryPlusPreviewBtn").onclick = () => {
-  $("#searchUnlockStatus").textContent = "Plus demo active · no charge";
-  $("#searchTokenMeter").textContent = `Demo prompt estimate: ${state.searchTokensUsed} tokens · live API billing is not connected`;
-};
-
 $("#addCandidateBtn").onclick = () => {
   const name = $("#manualCandidateInput").value.trim();
   if (!name) {
@@ -2575,6 +2584,7 @@ function renderGroupSetup(){
   $("#contributionProgress").style.width=`${Math.round(state.suggestionsSubmitted/Math.max(1,state.groupSize)*100)}%`;
   $("#groupReviewList").innerHTML=selected.map(v=>`<div class="final-shortlist-row"><img src="${esc(v.image||"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(v.name)}"><div><strong>${esc(v.name)}</strong><small>${esc(v.dishTags.join(" · "))}</small></div><button type="button" class="remove-dish-btn" data-remove-dish="${v.id}" aria-label="Remove ${esc(v.name)}">×</button></div>`).join("");
   $$("[data-remove-dish]").forEach(btn=>btn.onclick=()=>{state.selectedCandidateIds.delete(btn.dataset.removeDish);renderGroupSetup();});
+  syncOrderTray();
 }
 $("#reviewSharedShortlistBtn").onclick=()=>{renderStep4Turn();goToStep(5);};
 $("#beginVetoRoundBtn").onclick=()=>{
@@ -2683,6 +2693,7 @@ function renderStep4Turn() {
       renderStep4Turn();
     };
   });
+  syncOrderTray();
 }
 
 $("#reviewBallotBtn").onclick = () => {
@@ -2766,6 +2777,7 @@ function renderStep5RoomStatus() {
     slots.push(`<span class="slot-pill ${done ? "submitted" : ""}">Participant ${i + 1}: ${done ? "Submitted" : "Waiting"}</span>`);
   }
   $("#onlineSlotsWrap").innerHTML = slots.join("");
+  syncOrderTray();
 }
 
 $("#nextPersonTurnBtn").onclick = () => {
@@ -2827,14 +2839,8 @@ function renderStep6Results() {
   const candidates = getActiveBallotCandidates();
   const ranked = candidates
     .map(v => {
-      const liveStat = state.mode === "online" && Array.isArray(state.remoteStats)
-        ? state.remoteStats.find(item => String(item.id) === String(v.id))
-        : null;
-      const vetoCount = liveStat
-        ? Number(liveStat.veto_count || 0)
-        : state.ballots.reduce((sum, b) => sum + (b.vetoedIds.includes(v.id) ? 1 : 0), 0);
-      const hp = liveStat ? Number(liveStat.hp ?? Math.max(0, 100 - vetoCount * 18)) : Math.max(0, 100 - vetoCount * 18);
-      return { ...v, vetoCount, hp };
+      const vetoCount = state.ballots.reduce((sum, b) => sum + (b.vetoedIds.includes(v.id) ? 1 : 0), 0);
+      return { ...v, vetoCount };
     })
     .sort((a, b) => {
       if (a.vetoCount !== b.vetoCount) return a.vetoCount - b.vetoCount;
@@ -2911,8 +2917,6 @@ function renderFindPlace() {
   $("#selectedPlaceDetails").innerHTML = facts.map(([label,value])=>`<div class="sub-bento-field"><span class="guide-kicker">${label}</span><strong>${esc(value)}</strong></div>`).join("");
   $("#openMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chosen.mapQuery || chosen.name)}`;
 }
-
-$("#backToResultsBtn").onclick = () => goToStep(5);
 
 $("#acceptTieBtn").onclick = () => {
   state.tieAccepted = true;
@@ -2995,7 +2999,8 @@ const THEMES = {
   matcha: {
     meta: "#E4F1C3",
     bowlFill: "#D92B3A",
-    bowlFoot: "#FFD23F",    swatches: [
+    bowlFoot: "#FFD23F",
+    swatches: [
       { name: "Berry Red", hex: "#D92B3A", text: "#FFFFFF", tag: "Primary" },
       { name: "Apricot Orange", hex: "#F26E38", text: "#221814", tag: "Accent" },
       { name: "Brioche Gold", hex: "#FFD23F", text: "#221814", tag: "Highlight" },
@@ -3079,14 +3084,58 @@ $$(".modal-tab").forEach(tab => {
 $("#brandHome").onclick = e => { e.preventDefault(); showLanding(); };
 
 
+const roomNicknames=["whale","cá mập","cá lau kính","mì cay cấp 0","bé mực","cá viên bay","bánh mì boi","team no rau"];
+const roomPeerId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+const roomPeerName=roomNicknames[Math.floor(Math.random()*roomNicknames.length)];
+function roomPresenceKey(){return "ant-room-presence:"+state.roomCode;}
+function loadRoomPeers(){
+  try{return JSON.parse(localStorage.getItem(roomPresenceKey())||"{}");}catch{return {};}
+}
+function paintRoomPeers(peers){
+  state.joinedCount=Object.keys(peers).length||1;
+  state.roomParticipants=peers;
+  const count=$("#homeParticipantCount");
+  if(count)count.textContent="Đã có "+state.joinedCount+" người tham gia";
+  const chips=$("#homeParticipantChips");
+  if(chips)chips.innerHTML=Object.values(peers).map((peer,index)=>'<span class="participant-chip">'+(index===0?"●":"○")+" "+esc(peer.name)+"</span>").join("");
+  const live=$("#mobileLivePeopleCount");
+  if(live)live.textContent=String(state.joinedCount);
+}
+function pulseRoomPresence(){
+  const key=roomPresenceKey(),now=Date.now(),peers=loadRoomPeers();
+  Object.keys(peers).forEach(id=>{if(now-peers[id].seen>18000)delete peers[id];});
+  peers[roomPeerId]={name:roomPeerName,seen:now};
+  try{localStorage.setItem(key,JSON.stringify(peers));}catch{}
+  paintRoomPeers(peers);
+}
+window.addEventListener("storage",event=>{
+  if(event.key===roomPresenceKey())paintRoomPeers(loadRoomPeers());
+});
+window.addEventListener("beforeunload",()=>{
+  const peers=loadRoomPeers();delete peers[roomPeerId];
+  try{localStorage.setItem(roomPresenceKey(),JSON.stringify(peers));}catch{}
+});
+setInterval(pulseRoomPresence,5000);
+
 function renderHomeInvite(){
-  const count=state.groupSize||4;const labels=["whale","cá mập","cá lau kính","bạn 4","bạn 5","bạn 6","bạn 7","bạn 8","bạn 9","bạn 10","bạn 11","bạn 12"];
-  $("#homeParticipantCount").textContent=`Đã có ${count} người tham gia`;
+  const count=state.groupSize||4;
+  pulseRoomPresence();
   $("#homeRoomCodeBadge").textContent=`Room · ${state.roomCode}`;
-  $("#homeParticipantChips").innerHTML=labels.slice(0,count).map((name,i)=>`<span class="participant-chip">${i===0?"●":"○"} ${name}</span>`).join("");
-  const inviteUrl=location.protocol==="file:"?`ROOM CODE: ${state.roomCode}`:`${location.origin}${location.pathname}?room=${state.roomCode}`;
-  $("#inviteLinkInput").value=inviteUrl;
-  // QR rendering is handled locally by the QRCode.js room sync module below.
+  const qr=$("#inviteQrImage"),warning=$("#qrHostWarning"),shareInput=$("#inviteLinkInput");
+  if(location.protocol==="http:"||location.protocol==="https:"){
+    const invite=new URL(location.href);invite.searchParams.set("room",state.roomCode);invite.hash="";
+    const inviteUrl=invite.toString();shareInput.value=inviteUrl;
+    qr.classList.remove("hidden");qr.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(inviteUrl);
+    qr.onerror=()=>{qr.onerror=null;qr.src="https://quickchart.io/qr?size=220&text="+encodeURIComponent(inviteUrl);};
+    const isLoopback=["localhost","127.0.0.1","::1"].includes(location.hostname);
+    warning.textContent=isLoopback?"Đang dùng localhost. Để điện thoại quét được, mở trang bằng địa chỉ mạng/LAN hoặc link đã deploy.":"";
+    warning.classList.toggle("hidden",!isLoopback);
+  }else{
+    shareInput.value="Hãy mở website qua Live Server hoặc link đã deploy để tạo QR.";
+    qr.removeAttribute("src");qr.classList.add("hidden");
+    warning.textContent="QR chỉ hoạt động khi website được mở bằng địa chỉ HTTP/HTTPS.";
+    warning.classList.remove("hidden");
+  }
 }
 $("#copyInviteLinkBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#inviteLinkInput").value);$("#inviteCopyStatus").textContent="Copied!";}catch(e){$("#inviteLinkInput").select();document.execCommand("copy");$("#inviteCopyStatus").textContent="Copied!";}};
 
@@ -3101,547 +3150,12 @@ window.addEventListener("popstate",()=>{
   if(route[location.hash]) goToStep(route[location.hash],true); else showLanding(true);
 });
 
-/* =========================================================
-   LIVE ONLINE ROOMS — SUPABASE REALTIME
-   Configure ROOM_BACKEND below and run supabase-setup.sql.
-   ========================================================= */
-const ROOM_BACKEND = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",
-  anonKey: "YOUR_SUPABASE_ANON_KEY"
-};
-const roomDbConfigured = Boolean(
-  window.supabase && ROOM_BACKEND.url.startsWith("https://") &&
-  !ROOM_BACKEND.url.includes("YOUR_PROJECT_ID") &&
-  ROOM_BACKEND.anonKey && !ROOM_BACKEND.anonKey.includes("YOUR_SUPABASE")
-);
-const roomDb = roomDbConfigured
-  ? window.supabase.createClient(ROOM_BACKEND.url, ROOM_BACKEND.anonKey, {
-      realtime: { params: { eventsPerSecond: 10 } }
-    })
-  : null;
-
-state.roomToken = "";
-state.isRoomHost = false;
-state.participantCount = 0;
-state.remoteStats = [];
-state.roomSnapshot = null;
-state.hasSubmittedBallot = false;
-let roomChannel = null;
-let roomPollTimer = null;
-let roomSyncBusy = false;
-
-function randomRoomToken() {
-  const bytes = new Uint8Array(24);
-  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
-  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
-}
-function safeStorageGet(key) {
-  try { return localStorage.getItem(key); } catch (_) { return null; }
-}
-function safeStorageSet(key, value) {
-  try { localStorage.setItem(key, value); } catch (_) {}
-}
-function tokenStorageKey(code) { return `ant_room_${String(code).toUpperCase()}_token`; }
-function setRoomMessage(message, kind = "") {
-  const el = $("#roomLiveStatus");
-  if (!el) return;
-  el.textContent = message;
-  el.classList.toggle("error", kind === "error");
-  el.classList.toggle("connected", kind === "connected");
-}
-function currentInviteUrl() {
-  if (!state.roomCode || !["http:", "https:"].includes(location.protocol)) return "";
-  const url = new URL(location.href);
-  url.searchParams.set("room", state.roomCode);
-  url.hash = "";
-  return url.toString();
-}
-function makeRoomQr(url) {
-  const target = $("#inviteQrCode");
-  if (!target) return;
-  target.replaceChildren();
-  if (!url) {
-    target.textContent = "Open on hosted website";
-    target.style.fontSize = "10px";
-    target.style.textAlign = "center";
-    target.style.padding = "8px";
-    return;
-  }
-  if (typeof window.QRCode !== "function") {
-    target.textContent = "QR unavailable — copy link";
-    target.style.fontSize = "10px";
-    target.style.textAlign = "center";
-    target.style.padding = "8px";
-    return;
-  }
-  target.style.padding = "0";
-  new window.QRCode(target, {
-    text: url,
-    width: 130,
-    height: 130,
-    colorDark: "#221814",
-    colorLight: "#ffffff",
-    correctLevel: window.QRCode.CorrectLevel.M
-  });
-}
-function renderHomeInvite() {
-  const count = Number(state.participantCount || (state.roomToken ? 1 : 0));
-  const expected = Number(state.groupSize || 4);
-  $("#homeParticipantCount").textContent = `${count} / ${expected} người đã tham gia`;
-  $("#homeRoomCodeBadge").textContent = `Room · ${state.roomCode || "------"}`;
-  const names = Array.from({ length: count }, (_, i) => `Player ${i + 1}`);
-  $("#homeParticipantChips").innerHTML = names.map((name, i) =>
-    `<span class="participant-chip">${i === 0 ? "●" : "○"} ${name}</span>`
-  ).join("");
-  const inviteUrl = currentInviteUrl();
-  $("#inviteLinkInput").value = inviteUrl || "Deploy this page to HTTPS to create a shareable invite link";
-  makeRoomQr(inviteUrl);
-  if (!roomDbConfigured) {
-    setRoomMessage("Realtime chưa được cấu hình. Thêm Supabase URL + anon key và chạy file SQL đi kèm.", "error");
-  } else if (!state.roomCode) {
-    setRoomMessage("Đang tạo phòng trực tuyến...", "");
-  } else if (state.roomSnapshot) {
-    setRoomMessage(state.isRoomHost
-      ? "Phòng đang hoạt động · quét QR hoặc gửi link để mời mọi người."
-      : `Đã kết nối phòng ${state.roomCode} · đang chờ chủ phòng bắt đầu.`, "connected");
-  }
-}
-function applyRoomSnapshot(snapshot, fromRealtime = false) {
-  if (!snapshot || String(snapshot.code || "").toUpperCase() !== String(state.roomCode).toUpperCase()) return;
-  state.roomSnapshot = snapshot;
-  state.participantCount = Number(snapshot.participant_count || 0);
-  state.groupSize = Number(snapshot.group_size || state.groupSize || 4);
-  state.roomStatus = snapshot.status || state.roomStatus;
-  state.remoteStats = Array.isArray(snapshot.stats) ? snapshot.stats : [];
-  if (Array.isArray(snapshot.candidates) && snapshot.candidates.length) {
-    const pilotIds = new Set(PILOT_VENUES.map(item => String(item.id)));
-    state.customCandidates = snapshot.candidates.filter(item => !pilotIds.has(String(item.id)));
-    state.selectedCandidateIds = new Set(snapshot.candidates.map(item => String(item.id)));
-  }
-  state.ballots = Array.from({ length: Number(snapshot.submitted_count || 0) }, () => ({ vetoedIds: [] }));
-  if (!fromRealtime && typeof snapshot.is_host === "boolean") state.isRoomHost = snapshot.is_host;
-  if (!fromRealtime && typeof snapshot.has_submitted === "boolean") state.hasSubmittedBallot = snapshot.has_submitted;
-  $("#groupSizeInput").value = state.groupSize;
-  syncOrderTray();
-  renderHomeInvite();
-
-  if (snapshot.phase === "voting" && Array.isArray(snapshot.candidates) && snapshot.candidates.length) {
-    if (state.hasSubmittedBallot) {
-      if (state.step !== 6 && state.step !== 7) goToStep(6);
-      renderStep5RoomStatus();
-    } else if (state.step !== 5 && state.step !== 6 && state.step !== 7) {
-      state.currentDraftVetoes = new Set();
-      renderStep4Turn();
-      goToStep(5);
-    }
-  }
-  if (snapshot.phase === "complete" || snapshot.result_ready) {
-    state.hasSubmittedBallot = true;
-    renderStep6Results();
-    if (state.step !== 7) goToStep(7);
-  }
-  if (snapshot.phase === "incomplete" || snapshot.status === "incomplete") {
-    $("#passHandoffPanel").classList.add("hidden");
-    $("#onlineRoomPanel").classList.add("hidden");
-    $("#incompleteRoomNotice").classList.remove("hidden");
-    if (state.step !== 6) goToStep(6);
-  }
-  if (state.step === 6 && snapshot.phase !== "complete") renderStep5RoomStatus();
-}
-async function roomRpc(functionName, args) {
-  if (!roomDb) throw new Error("Supabase chưa được cấu hình trong ROOM_BACKEND.");
-  const { data, error } = await roomDb.rpc(functionName, args);
-  if (error) throw error;
-  return data;
-}
-function stopRoomListeners() {
-  if (roomPollTimer) clearInterval(roomPollTimer);
-  roomPollTimer = null;
-  if (roomChannel && roomDb) roomDb.removeChannel(roomChannel);
-  roomChannel = null;
-}
-async function refreshRoomSnapshot() {
-  if (!roomDb || !state.roomCode || !state.roomToken || roomSyncBusy) return;
-  roomSyncBusy = true;
-  try {
-    const snapshot = await roomRpc("an_t_get_room", {
-      p_code: state.roomCode,
-      p_token: state.roomToken
-    });
-    applyRoomSnapshot(snapshot, false);
-  } catch (error) {
-    setRoomMessage(`Không thể tải phòng: ${error.message || error}`, "error");
-  } finally {
-    roomSyncBusy = false;
-  }
-}
-async function startRoomListeners() {
-  stopRoomListeners();
-  if (!roomDb || !state.roomCode) return;
-  roomChannel = roomDb.channel(`ant-room-${state.roomCode}`)
-    .on("postgres_changes", {
-      event: "INSERT",
-      schema: "public",
-      table: "an_t_room_events",
-      filter: `room_code=eq.${state.roomCode}`
-    }, payload => {
-      if (payload && payload.new && payload.new.snapshot) applyRoomSnapshot(payload.new.snapshot, true);
-    })
-    .subscribe(status => {
-      if (status === "SUBSCRIBED") setRoomMessage("Đang đồng bộ trực tiếp · mọi thay đổi sẽ cập nhật trên các điện thoại.", "connected");
-    });
-  // Polling fallback keeps the room usable if a network blocks WebSocket connections.
-  roomPollTimer = setInterval(refreshRoomSnapshot, 6000);
-  await refreshRoomSnapshot();
-}
-async function createOnlineRoom() {
-  if (!roomDb) {
-    renderHomeInvite();
-    return false;
-  }
-  const groupSize = Math.max(2, Math.min(12, Number(state.groupSize || 4)));
-  let lastError;
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const code = generateRoomCode();
-    const token = randomRoomToken();
-    try {
-      const snapshot = await roomRpc("an_t_create_room", {
-        p_code: code,
-        p_token: token,
-        p_group_size: groupSize
-      });
-      state.roomCode = code;
-      state.roomToken = token;
-      state.isRoomHost = true;
-      state.hasSubmittedBallot = false;
-      safeStorageSet(tokenStorageKey(code), token);
-      safeStorageSet("ant_host_room", JSON.stringify({ code, token }));
-      applyRoomSnapshot(snapshot, false);
-      await startRoomListeners();
-      return true;
-    } catch (error) {
-      lastError = error;
-      if (!String(error.message || "").toLowerCase().includes("duplicate")) break;
-    }
-  }
-  setRoomMessage(`Không tạo được phòng: ${lastError?.message || "Unknown error"}`, "error");
-  return false;
-}
-async function joinOnlineRoom(code) {
-  if (!roomDb) {
-    setRoomMessage("Cần cấu hình Supabase trước khi tham gia phòng trực tuyến.", "error");
-    return false;
-  }
-  const normalized = String(code || "").trim().toUpperCase();
-  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(normalized)) {
-    $("#step1Error").textContent = "Mã phòng gồm 6 ký tự. Vui lòng kiểm tra lại.";
-    $("#step1Error").classList.remove("hidden");
-    return false;
-  }
-  const token = safeStorageGet(tokenStorageKey(normalized)) || randomRoomToken();
-  try {
-    const snapshot = await roomRpc("an_t_join_room", {
-      p_code: normalized,
-      p_token: token
-    });
-    state.roomCode = normalized;
-    state.roomToken = token;
-    state.mode = "online";
-    state.hasSubmittedBallot = Boolean(snapshot.has_submitted);
-    safeStorageSet(tokenStorageKey(normalized), token);
-    const url = new URL(location.href);
-    url.searchParams.set("room", normalized);
-    history.replaceState({ room: normalized }, "", url.toString());
-    $("#step1Error").classList.add("hidden");
-    applyRoomSnapshot(snapshot, false);
-    await startRoomListeners();
-    return true;
-  } catch (error) {
-    $("#step1Error").textContent = `Không thể tham gia phòng: ${error.message || error}`;
-    $("#step1Error").classList.remove("hidden");
-    return false;
-  }
-}
-async function updateOnlineGroupSize() {
-  if (!roomDb || !state.isRoomHost || !state.roomToken || !state.roomCode) return;
-  try {
-    const snapshot = await roomRpc("an_t_update_group_size", {
-      p_code: state.roomCode,
-      p_token: state.roomToken,
-      p_group_size: Math.max(2, Math.min(12, Number(state.groupSize || 4)))
-    });
-    applyRoomSnapshot(snapshot, false);
-  } catch (error) {
-    setRoomMessage(error.message || "Không thể cập nhật số người.", "error");
-  }
-}
-function serializeRoomCandidates() {
-  return getAllCandidatesWithDistance()
-    .filter(item => state.selectedCandidateIds.has(item.id))
-    .map(item => ({
-      id: String(item.id),
-      name: String(item.name || "Dish"),
-      lat: typeof item.lat === "number" ? item.lat : null,
-      lng: typeof item.lng === "number" ? item.lng : null,
-      dishTags: Array.isArray(item.dishTags) ? item.dishTags.slice(0, 10) : [],
-      dietTags: Array.isArray(item.dietTags) ? item.dietTags.slice(0, 10) : [],
-      image: typeof item.image === "string" && item.image.length < 180000 ? item.image : "",
-      amenities: item.amenities || {},
-      mapQuery: String(item.mapQuery || item.name || "")
-    }));
-}
-async function publishOnlineCandidates() {
-  if (!state.isRoomHost) {
-    setRoomMessage("Chỉ chủ phòng mới có thể bắt đầu lượt chọn món.", "error");
-    return false;
-  }
-  const candidates = serializeRoomCandidates();
-  if (!candidates.length) {
-    $("#step3Error").textContent = "Chọn ít nhất một món trước khi tiếp tục.";
-    $("#step3Error").classList.remove("hidden");
-    return false;
-  }
-  try {
-    const snapshot = await roomRpc("an_t_publish_candidates", {
-      p_code: state.roomCode,
-      p_token: state.roomToken,
-      p_candidates: candidates
-    });
-    state.hasSubmittedBallot = false;
-    applyRoomSnapshot(snapshot, false);
-    state.currentDraftVetoes = new Set();
-    renderStep4Turn();
-    goToStep(5);
-    return true;
-  } catch (error) {
-    setRoomMessage(`Không thể bắt đầu bình chọn: ${error.message || error}`, "error");
-    return false;
-  }
-}
-async function submitOnlineBallot() {
-  if (state.hasSubmittedBallot) {
-    goToStep(6);
-    renderStep5RoomStatus();
-    return;
-  }
-  try {
-    const snapshot = await roomRpc("an_t_submit_ballot", {
-      p_code: state.roomCode,
-      p_token: state.roomToken,
-      p_vetoed_ids: Array.from(state.currentDraftVetoes)
-    });
-    state.hasSubmittedBallot = true;
-    applyRoomSnapshot(snapshot, false);
-    if (snapshot.phase === "complete" || snapshot.result_ready) {
-      renderStep6Results();
-      goToStep(7);
-    } else {
-      goToStep(6);
-      renderStep5RoomStatus();
-    }
-  } catch (error) {
-    setRoomMessage(`Gửi lựa chọn thất bại: ${error.message || error}`, "error");
-  }
-}
-
-// Home invite panel: the participant count is the real server count, not the expected group size.
-// Host creates a room as soon as the page opens; a QR scan joins that exact room.
-const originalLocalSubmit = $("#submitPrivateBallotBtn").onclick;
-$("#joinRoomBtn").onclick = () => joinOnlineRoom($("#joinRoomCodeInput").value);
-$("#startDecisionBtn").onclick = async () => {
-  $("#step1Error").classList.add("hidden");
-  if (state.mode === "online") {
-    if (!roomDb || !state.isRoomHost || !state.roomToken) {
-      $("#step1Error").textContent = "Chỉ chủ phòng mới bắt đầu được. Hãy tạo phòng hoặc tham gia bằng mã phòng.";
-      $("#step1Error").classList.remove("hidden");
-      return;
-    }
-    state.groupSize = Math.max(2, Math.min(12, Number($("#groupSizeInput").value || 4)));
-    await updateOnlineGroupSize();
-  }
-  $("#step2ChoicesView").classList.add("hidden");
-  state.ballots = [];
-  state.selectedCandidateIds = new Set();
-  state.dietProfiles = [];
-  state.currentDietIndex = 0;
-  state.currentSuggestionIndex = 0;
-  state.suggestionsSubmitted = 0;
-  state.currentTurnIndex = 0;
-  state.finalistRoundActive = false;
-  state.finalistIds = null;
-  state.tieAccepted = false;
-  state.roomStatus = "open";
-  state.hasSubmittedBallot = false;
-  renderDietScreen();
-  goToStep(2);
-};
-$("#minusPeopleBtn").onclick = async () => {
-  state.groupSize = Math.max(2, (Number($("#groupSizeInput").value) || 4) - 1);
-  $("#groupSizeInput").value = state.groupSize;
-  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
-};
-$("#plusPeopleBtn").onclick = async () => {
-  state.groupSize = Math.min(12, (Number($("#groupSizeInput").value) || 4) + 1);
-  $("#groupSizeInput").value = state.groupSize;
-  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
-};
-$("#groupSizeInput").onchange = async () => {
-  state.groupSize = Math.max(2, Math.min(12, Number($("#groupSizeInput").value) || 4));
-  $("#groupSizeInput").value = state.groupSize;
-  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
-};
-$("#confirmCandidatesBtn").onclick = async () => {
-  $("#step3Error").classList.add("hidden");
-  if (state.mode === "online") {
-    await publishOnlineCandidates();
-    return;
-  }
-  if (!state.selectedCandidateIds.size) {
-    $("#step3Error").textContent = "Chọn hoặc tự thêm ít nhất một món nhé.";
-    $("#step3Error").classList.remove("hidden");
-    return;
-  }
-  renderStep4Turn(); goToStep(5);
-};
-$("#beginVetoRoundBtn").onclick = async () => {
-  if (state.mode === "online") {
-    if (state.isRoomHost) await publishOnlineCandidates();
-    else if (state.roomSnapshot?.phase === "voting") { renderStep4Turn(); goToStep(5); }
-    return;
-  }
-  state.ballots = []; state.currentTurnIndex = 0; state.currentDraftVetoes = new Set();
-  renderStep4Turn(); goToStep(5);
-};
-$("#submitPrivateBallotBtn").onclick = () => {
-  if (state.mode === "online") return submitOnlineBallot();
-  if (typeof originalLocalSubmit === "function") return originalLocalSubmit();
-};
-$("#openMyOnlineBallotBtn").onclick = () => {
-  if (state.mode === "online" && !state.hasSubmittedBallot && state.roomSnapshot?.phase === "voting") {
-    state.currentDraftVetoes = new Set(); renderStep4Turn(); goToStep(5);
-  }
-};
-$("#simulateNextMemberBtn").style.display = "none";
-$("#simulateNextMemberBtn").onclick = null;
-$("#cancelStalledRoomBtn").onclick = async () => {
-  if (state.mode === "online" && state.isRoomHost) {
-    try {
-      const snapshot = await roomRpc("an_t_close_room", { p_code: state.roomCode, p_token: state.roomToken });
-      applyRoomSnapshot(snapshot, false);
-    } catch (error) { setRoomMessage(error.message || "Không thể đóng phòng.", "error"); }
-  }
-};
-function renderLiveRoomBoard() {
-  const stats = Array.isArray(state.remoteStats) && state.remoteStats.length
-    ? state.remoteStats.slice().sort((a, b) => Number(b.veto_count || 0) - Number(a.veto_count || 0))
-    : getActiveBallotCandidates().map(item => ({ ...item, veto_count: 0, hp: 100 }));
-  const visible = stats.filter(item => Number(item.hp ?? 100) > 0);
-  const top = visible[0];
-  const heading = top && Number(top.veto_count) > 0
-    ? `🔥 ${esc(top.name)} đang bị từ chối nhiều nhất (${Number(top.veto_count)})`
-    : "Chưa có lượt từ chối · danh sách đang ổn định";
-  const eliminated = stats.length - visible.length;
-  $("#liveRoomBoard").innerHTML = `<p style="margin:0 0 7px;font-size:12px;font-weight:800;color:var(--red);">${heading}</p>` +
-    (visible.length ? visible.map(item => {
-      const hp = Math.max(0, Math.min(100, Number(item.hp ?? 100)));
-      return `<div class="live-food-row"><strong>${esc(item.name)}</strong><small>${Number(item.veto_count || 0)} từ chối · ${hp}% HP</small><span class="hp-track" style="grid-column:1/-1"><span class="hp-fill" style="display:block;width:${hp}%"></span></span></div>`;
-    }).join("") : `<p style="margin:8px 0;font-weight:800;color:var(--red);">Tất cả món đã hết HP.</p>`) +
-    (eliminated ? `<small style="display:block;margin-top:8px;color:var(--ink-muted);font-weight:800;">${eliminated} món đã hết HP và bị loại khỏi bảng.</small>` : "");
-}
-function renderStep5RoomStatus() {
-  const submitted = Number(state.roomSnapshot?.submitted_count ?? state.ballots.length);
-  const joined = Number(state.participantCount || 0);
-  const expected = Number(state.groupSize || 4);
-  $("#step5Title").textContent = "Room activity · Live";
-  $("#step5Sub").textContent = "Lượt từ chối được đồng bộ trực tiếp. Chỉ tổng số ẩn danh được hiển thị.";
-  $("#step5Badge").textContent = "Ballots private";
-  $("#voteWaitCount").textContent = `${submitted} / ${expected} người đã gửi lựa chọn`;
-  $("#voteWaitProgress").style.width = `${Math.round(submitted / Math.max(1, expected) * 100)}%`;
-  $("#passHandoffPanel").classList.add("hidden");
-  $("#incompleteRoomNotice").classList.add("hidden");
-  $("#onlineRoomPanel").classList.remove("hidden");
-  $("#onlineCodeDisplay").textContent = state.roomCode;
-  $("#onlineCountDisplay").textContent = `${submitted} / ${expected} submitted · ${joined} joined`;
-  renderLiveRoomBoard();
-  const slots = [];
-  for (let i = 0; i < expected; i++) {
-    const isJoined = i < joined;
-    const done = i < submitted;
-    slots.push(`<span class="slot-pill ${done ? "submitted" : ""}">Player ${i + 1}: ${done ? "Submitted" : isJoined ? "Joined · waiting" : "Waiting to join"}</span>`);
-  }
-  $("#onlineSlotsWrap").innerHTML = slots.join("");
-  $("#openMyOnlineBallotBtn").style.display = (!state.hasSubmittedBallot && state.roomSnapshot?.phase === "voting") ? "inline-flex" : "none";
-}
-$("#restartAfterIncompleteBtn").onclick = () => {
-  state.hasSubmittedBallot = false; state.ballots = []; state.currentDraftVetoes = new Set();
-  if (state.isRoomHost) { goToStep(1); }
-  else { goToStep(1); setRoomMessage("Phòng đã đóng. Hãy xin chủ phòng một mã mới.", "error"); }
-};
-
-async function initializeRoomSync() {
-  applyTheme("mango");
-  const queryCode = new URLSearchParams(location.search).get("room");
-  if (!roomDbConfigured) {
-    if (!state.roomCode) state.roomCode = generateRoomCode();
-    state.mode = "online";
-    renderHomeInvite();
-    syncOrderTray();
-    showLanding(true);
-    return;
-  }
-  if (queryCode) {
-    state.mode = "online";
-    $("#joinRoomCodeInput").value = queryCode.toUpperCase();
-    await joinOnlineRoom(queryCode);
-  } else {
-    let savedHost = null;
-    try { savedHost = JSON.parse(safeStorageGet("ant_host_room") || "null"); } catch (_) {}
-    if (savedHost?.code && savedHost?.token) {
-      try {
-        state.roomCode = String(savedHost.code).toUpperCase();
-        state.roomToken = savedHost.token;
-        const snapshot = await roomRpc("an_t_get_room", { p_code: state.roomCode, p_token: state.roomToken });
-        state.isRoomHost = Boolean(snapshot.is_host);
-        applyRoomSnapshot(snapshot, false);
-        await startRoomListeners();
-      } catch (_) { await createOnlineRoom(); }
-    } else {
-      await createOnlineRoom();
-    }
-  }
-  renderHomeInvite();
-  syncOrderTray();
-  if (location.hash && location.hash !== "#home" && location.hash !== "#start") {
-    const route = { "#diet": 2, "#suggestions": 3, "#waiting-dishes": 4, "#shortlist": 5, "#waiting-votes": 6, "#winner": 7 };
-    if (route[location.hash]) goToStep(route[location.hash], true); else showLanding(true);
-  } else showLanding(true);
-  // Re-apply server phase after landing so refreshing a ballot/waiting/result page restores the room state.
-  if (state.roomSnapshot) applyRoomSnapshot(state.roomSnapshot, false);
-}
-
-$("#copyInviteLinkBtn").onclick = async () => {
-  const link = $("#inviteLinkInput").value;
-  if (!link || !/^https?:\/\//.test(link)) {
-    $("#inviteCopyStatus").textContent = "Host this page on HTTPS before copying a room link.";
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(link);
-    $("#inviteCopyStatus").textContent = "Copied!";
-  } catch (_) {
-    $("#inviteLinkInput").select();
-    try { document.execCommand("copy"); $("#inviteCopyStatus").textContent = "Copied!"; }
-    catch (error) { $("#inviteCopyStatus").textContent = "Copy was blocked by this browser."; }
-  }
-};
-
-initializeRoomSync().catch(error => {
-  setRoomMessage(`Room initialization error: ${error.message || error}`, "error");
-  renderHomeInvite();
-  syncOrderTray();
-  showLanding(true);
-});
+const incomingRoom=new URLSearchParams(location.search).get("room");if(!state.roomCode)state.roomCode=generateRoomCode();if(incomingRoom){state.roomCode=incomingRoom.toUpperCase();state.mode="online";$("#joinRoomCodeInput").value=state.roomCode;}
+applyTheme("mango");
+renderHomeInvite();
+syncOrderTray();
+if(location.hash && location.hash!=="#home" && location.hash!=="#start"){ const route={"#diet":2,"#suggestions":3,"#waiting-dishes":4,"#shortlist":5,"#waiting-votes":6,"#winner":7}; if(route[location.hash]) goToStep(route[location.hash],true); else showLanding(true); } else { showLanding(true); }
 </script>
 </body>
 </html>
+
