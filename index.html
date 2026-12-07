@@ -1,0 +1,3647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E6F2C8">
+<title>Ăn't — Decide without the debate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root,
+  [data-theme="mango"] {
+    --page-green: #E6F2C8;
+    --page-green-deep: #D7E8B2;
+
+    --cream: #FAF5EB;
+    --cream-deep: #F1E7D4;
+    --wheat: #F5E6C4;
+    --white: #FFFFFF;
+    --ink: #221814;
+    --ink-muted: #59473E;
+    --ink-subtle: #7D695F;
+
+    --red: #E63422;
+    --red-soft: #FDE9E6;
+    --orange: #FF7A1A;
+    --orange-soft: #FFF0E3;
+
+    --yolk: #FFD23F;
+    --yolk-soft: #FFF8DC;
+    --yolk-ink: #221814;
+
+    --accent-warm: #D95B16;
+    --accent-warm-soft: #FFEAD8;
+
+    --hero-gradient: linear-gradient(135deg, #E63422 0%, #FF9F1C 100%);
+    --pill-gradient: linear-gradient(135deg, #FF6B1A 0%, #FF9F1C 100%);
+
+    --border: 2.5px solid var(--ink);
+    --border-soft: 2px solid #DFCDAE;
+    --shadow-bento: 5px 5px 0px var(--ink);
+    --shadow-bento-sm: 3px 3px 0px var(--ink);
+    --shadow-modal: 0 28px 70px rgba(34, 24, 20, 0.36);
+
+    /* Fast-food crisp geometric radii (KFC / Jollibee menu-board style) */
+    --radius-bento: 8px;
+    --radius-md: 6px;
+    --radius-sm: 4px;
+    --radius-pill: 6px;
+
+    --font-display: 'Off Yer Trolley', 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  [data-theme="pitaya"] {
+    --page-green: #E8F3CA;
+    --page-green-deep: #D9E9B3;
+
+    --cream: #FDF6EC;
+    --cream-deep: #F5E6D3;
+    --wheat: #F8E5C8;
+    --white: #FFFFFF;
+    --ink: #221814;
+    --ink-muted: #5C434F;
+    --ink-subtle: #826774;
+
+    --red: #E82555;
+    --red-soft: #FDE6ED;
+    --orange: #FF643B;
+    --orange-soft: #FFEDE7;
+
+    --yolk: #FFE047;
+    --yolk-soft: #FFFBE0;
+    --yolk-ink: #221814;
+
+    --accent-warm: #E04A2B;
+    --accent-warm-soft: #FFE9DF;
+
+    --hero-gradient: linear-gradient(135deg, #E82555 0%, #FF9E2C 100%);
+    --pill-gradient: linear-gradient(135deg, #FF5E4D 0%, #FF9E2C 100%);
+    --border-soft: 2px solid #E5CEB5;
+  }
+
+  [data-theme="matcha"] {
+    --page-green: #E4F1C3;
+    --page-green-deep: #D4E6AB;
+
+    --cream: #FAF6EC;
+    --cream-deep: #EFE4CE;
+    --wheat: #F3E2BE;
+    --white: #FFFFFF;
+    --ink: #221814;
+    --ink-muted: #564D44;
+    --ink-subtle: #7B7065;
+
+    --red: #D92B3A;
+    --red-soft: #FCE7E9;
+    --orange: #F26E38;
+    --orange-soft: #FFF0E8;
+
+    --yolk: #FFD23F;
+    --yolk-soft: #FFF8DC;
+    --yolk-ink: #221814;
+
+    --accent-warm: #C9531E;
+    --accent-warm-soft: #FFE9D6;
+
+    --hero-gradient: linear-gradient(135deg, #D92B3A 0%, #F79D3E 100%);
+    --pill-gradient: linear-gradient(135deg, #F25C43 0%, #F79D3E 100%);
+    --border-soft: 2px solid #D9C8A8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--page-green);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease;
+  }
+
+  button, input, select {
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* =========================================================
+     FAST-FOOD MENU BOARD & ORDER TRAY SHELL
+     ========================================================= */
+  .screen-enter { animation:screenArrive .24s ease-out; }
+  @keyframes screenArrive { from { opacity:.4; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+  @media(prefers-reduced-motion:reduce) { .screen-enter { animation:none; } }
+.bento-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px clamp(12px, 2.5vw, 24px) 48px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .bento-tile {
+    background: var(--cream);
+    border: var(--border);
+    border-radius: var(--radius-bento);
+    box-shadow: var(--shadow-bento);
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     TOP FAST-FOOD HEADER BAR
+     ========================================================= */
+  .bento-header {
+    grid-column: span 12;
+    padding: 0;
+    background: var(--white);
+  }
+
+  .header-stripe-top {
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--red) 0px,
+      var(--red) 28px,
+      var(--white) 28px,
+      var(--white) 42px
+    );
+    border-bottom: var(--border);
+  }
+
+  .header-inner {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--red);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    color: var(--yolk);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .guide-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--yolk);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    color: var(--yolk-ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .guide-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-bento);
+  }
+
+  /* =========================================================
+     LEFT COLUMN: PROMO BOARD & ORDER TRAY RECEIPT (4 COLS)
+     ========================================================= */
+  .bento-left-stack {
+    grid-column: span 4;
+    display: grid;
+    gap: 16px;
+  }
+
+  .tile-hero {
+    background: var(--hero-gradient);
+    color: #FFFFFF;
+    padding: 18px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tile-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .promo-ribbon {
+    background: var(--ink);
+    color: var(--yolk);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .yolk-stamp {
+    background: var(--yolk);
+    color: var(--yolk-ink);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .tile-hero-center {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .bowl-medallion {
+    width: 92px;
+    height: 92px;
+    border-radius: var(--radius-md);
+    background: var(--cream);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tile-hero-copy h1 {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px rgba(34, 24, 20, 0.45);
+  }
+
+  .tile-hero-copy p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  /* ORDER TRAY / RECEIPT */
+  .tile-receipt {
+    padding: 0;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .receipt-banner {
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .receipt-banner h2 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .live-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--yolk);
+    color: var(--ink);
+  }
+
+  .receipt-body {
+    padding: 16px 18px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .receipt-rows {
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+
+  .receipt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px dashed #DFCDAE;
+  }
+
+  .receipt-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .receipt-row span {
+    color: var(--ink-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .receipt-row strong {
+    color: var(--ink);
+    font-weight: 800;
+    text-align: right;
+  }
+
+  .receipt-counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .counter-box {
+    background: var(--wheat);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .counter-box b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--red);
+    line-height: 1.15;
+  }
+
+  .counter-box small {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* =========================================================
+     RIGHT MAIN MENU BOARD STAGE (8 COLS)
+     ========================================================= */
+  .bento-right-stage {
+    grid-column: span 8;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* 6-STEP COMBO STEPPER STRIP */
+  .combo-stepper {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-bento);
+    box-shadow: var(--shadow-bento-sm);
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .step-tab {
+    padding: 8px 6px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #DFCDAE;
+    background: var(--cream);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    line-height: 1.2;
+  }
+
+  .step-tab b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .step-tab.active {
+    background: var(--red);
+    border-color: var(--ink);
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+
+  .step-tab.active b {
+    color: var(--yolk);
+  }
+
+  .step-tab.done {
+    background: var(--yolk-soft);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .tile-workspace {
+    padding: clamp(18px, 2.5vw, 26px);
+    background: var(--cream);
+  }
+
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2.5px solid var(--ink);
+  }
+
+  .stage-kicker {
+    display: inline-block;
+    background: var(--red);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+  }
+
+  .stage-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .stage-sub {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .stage-pill-badge {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--yolk);
+    border: var(--border);
+    box-shadow: 2px 2px 0px var(--ink);
+    color: var(--ink);
+  }
+
+  /* =========================================================
+     FAST-FOOD MENU CARDS & CONTROLS
+     ========================================================= */
+
+  .home-how { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:0 0 16px; }
+  .home-how-card { min-height:78px; padding:11px 12px; display:flex; align-items:center; gap:10px; background:var(--cream); border:var(--border-soft); border-radius:var(--radius-sm); }
+  .home-how-number { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; background:var(--yolk); color:var(--ink); border:1.5px solid var(--ink); border-radius:50%; font:700 14px var(--font-display); }
+  .home-how-card strong,.home-how-card small { display:block; }
+  .home-how-card strong { font:700 15px var(--font-display); }
+  .home-how-card small { margin-top:3px; color:var(--ink-muted); font-size:11.5px; line-height:1.35; }
+  @media(max-width:760px) { .home-how { grid-template-columns:1fr; } }
+
+  .mode-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .combo-mode-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-bento-sm);
+    padding: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.1s ease;
+  }
+
+  .combo-mode-card:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  .combo-mode-card.selected {
+    background: var(--yolk-soft);
+    border-color: var(--red);
+    box-shadow: var(--shadow-bento);
+  }
+
+  .combo-num-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .combo-mode-card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  .combo-mode-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .setup-2x2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .sub-bento-field {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+
+  .sub-bento-field label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+
+  .sub-bento-field label span {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--ink-subtle);
+  }
+
+  .stepper-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .adj-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: var(--yolk);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--yolk-ink);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .sub-bento-field input,
+  .sub-bento-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: var(--border-soft);
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .stepper-row input {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    background: var(--white);
+    border: var(--border);
+  }
+
+  .join-input-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .join-code-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: var(--border);
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .notice-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--wheat);
+    border: var(--border-soft);
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .inline-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--red-soft);
+    border: 2px solid var(--red);
+    color: var(--red);
+  }
+
+  /* CHIPS & TAGS */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .chip {
+    min-height: 42px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: var(--border-soft);
+    background: var(--white);
+    color: var(--ink-muted);
+    font-size: 13.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip.active {
+    background: var(--yolk);
+    border: var(--border);
+    box-shadow: 2px 2px 0px var(--ink);
+    color: var(--ink);
+  }
+
+  /* CANDIDATE MENU CARDS */
+  .mini-food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .food-bento-card {
+    text-align: left;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: var(--border-soft);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .food-photo { width:100%; height:144px; object-fit:cover; border:2px solid var(--ink); border-radius:var(--radius-sm); background:var(--wheat); display:block; margin:10px 0; }
+  .diet-note { font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-top:6px; }
+  .food-hp { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; margin-top:7px; }
+  .hp-track { height:8px; flex:1; border:1px solid var(--ink); border-radius:10px; background:var(--cream-deep); overflow:hidden; }
+  .hp-fill { height:100%; background:linear-gradient(90deg,#E63422,#FF9F1C); transition:width .35s ease; }
+  .token-meter { align-self:center; white-space:nowrap; color:var(--ink-muted); font-size:12px; font-weight:800; }
+  .token-upgrade-row { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:9px; font-size:12px; font-weight:700; }
+  .manual-add-details { margin-top:12px; padding:11px 13px; background:var(--cream); border:var(--border-soft); border-radius:var(--radius-sm); font-weight:800; }
+  .manual-add-details summary { cursor:pointer; }
+  .manual-food-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+  .manual-food-fields input { min-width:0; min-height:44px; padding:9px 11px; border:var(--border-soft); border-radius:var(--radius-sm); }
+  .live-room-board { margin-top:15px; padding:13px; background:var(--white); border:var(--border); border-radius:var(--radius-md); }
+  .live-room-heading { display:flex; justify-content:space-between; gap:8px; font-size:13px; margin-bottom:8px; }
+  .live-food-row { display:grid; grid-template-columns:1fr auto; gap:5px 10px; align-items:center; padding:8px 0; border-top:1px dashed #DFCDAE; }
+  .live-food-row small { color:var(--ink-muted); font-weight:700; }
+  .dish-reveal-toast { position:fixed; z-index:100; top:18px; right:18px; display:flex; align-items:center; gap:12px; max-width:min(370px,calc(100vw - 36px)); padding:11px 14px; background:var(--yolk); border:var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-bento); animation:dishPop .35s ease-out; }
+  .dish-reveal-toast.hidden { display:none; }
+  .dish-reveal-toast img { width:64px; height:54px; object-fit:cover; border:1.5px solid var(--ink); border-radius:4px; }
+  @keyframes dishPop { from { transform:scale(.82); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .course-map-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+  .course-map-grid article { background:var(--cream); border:var(--border-soft); border-radius:var(--radius-sm); padding:12px; }
+  .course-map-grid article b { font-family:var(--font-display); }
+  .course-map-grid ul { margin:7px 0 0; padding-left:18px; font-size:13px; line-height:1.65; }
+
+  .food-bento-card.picked {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+  }
+
+  .food-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dist-badge {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--wheat);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .food-status-pill {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .food-bento-card.picked .food-status-pill {
+    background: var(--red);
+    color: #FFFFFF;
+  }
+
+  .food-bento-card h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    line-height: 1.2;
+  }
+
+  .tag-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .tag-item {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--cream-deep);
+    color: var(--ink);
+    border: 1px solid #CBB794;
+  }
+
+  .tag-item.unknown {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--accent-warm);
+  }
+
+  .food-meta-line {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-subtle);
+    border-top: 1px dashed #DFCDAE;
+    padding-top: 6px;
+  }
+
+  .quick-add-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .quick-add-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: var(--border);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     STEP 4: PRIVATE TURN BALLOT
+     ========================================================= */
+  .turn-banner {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .turn-banner strong {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--yolk);
+    text-transform: uppercase;
+  }
+
+  .veto-2col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .veto-card {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: var(--border);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .veto-card.avoid {
+    background: var(--red-soft);
+    border-color: var(--red);
+    box-shadow: var(--shadow-bento-sm);
+  }
+
+  .veto-card.avoid h4 {
+    text-decoration: line-through;
+    color: var(--red);
+  }
+
+  .veto-toggle-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .choice-btn.keep-active {
+    background: var(--yolk);
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+
+  .choice-btn.avoid-active {
+    background: var(--red);
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+
+  /* =========================================================
+     STEP 5: NEUTRAL HAND-OFF & ONLINE ROOM STATUS
+     ========================================================= */
+  .handoff-cover {
+    background: var(--wheat);
+    border: var(--border);
+    box-shadow: var(--shadow-bento);
+    border-radius: var(--radius-md);
+    padding: 28px 22px;
+    text-align: center;
+  }
+
+  .handoff-cover h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+
+  .room-status-box {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .slot-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .slot-pill {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--cream);
+  }
+
+  .slot-pill.submitted {
+    background: var(--yolk);
+  }
+
+  /* =========================================================
+     STEP 6: RESULTS & TIE / NO CLEAR FIT STATES
+     ========================================================= */
+  .winner-podium {
+    background: var(--yolk-soft);
+    border: var(--border);
+    box-shadow: var(--shadow-bento);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .podium-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--red);
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+
+  .winner-podium h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .ranking-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .rank-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: var(--border-soft);
+    border-radius: var(--radius-sm);
+  }
+
+  .rank-row.top-pick {
+    background: var(--orange-soft);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+  }
+
+  .rank-pill {
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .rank-row.top-pick .rank-pill {
+    background: var(--red);
+    color: #FFFFFF;
+  }
+
+  .veto-tally {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .veto-tally b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+
+  /* =========================================================
+     FAST-FOOD TACTILE BUTTONS
+     ========================================================= */
+  .stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2.5px solid var(--ink);
+  }
+
+  .btn {
+    min-height: 50px;
+    padding: 11px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    border: var(--border);
+    box-shadow: var(--shadow-bento);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  .btn-secondary {
+    background: var(--yolk);
+    border: var(--border);
+    box-shadow: var(--shadow-bento-sm);
+    color: var(--yolk-ink);
+  }
+
+  .btn-secondary:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  .btn-ghost {
+    background: var(--white);
+    border: var(--border);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover {
+    background: var(--wheat);
+  }
+
+  /* =========================================================
+     BOTTOM FOOTER STRIP
+     ========================================================= */
+  .bento-footer {
+    grid-column: span 12;
+    padding: 14px 20px;
+    background: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .footer-guide-link {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* =========================================================
+     SPECIFICATION, DATA MODEL & THEME GUIDE MODAL
+     ========================================================= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(34, 24, 20, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  .modal-window {
+    width: 100%;
+    max-width: 1040px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--cream);
+    border: var(--border);
+    border-radius: var(--radius-bento);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    border-bottom: var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-head h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .modal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--cream-deep);
+    border-bottom: var(--border);
+  }
+
+  .modal-tab {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--white);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .modal-tab.active {
+    background: var(--red);
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+
+  .modal-body {
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .guide-bento-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-bento-sm);
+    padding: 18px 20px;
+  }
+
+  .guide-kicker {
+    display: inline-block;
+    background: var(--yolk);
+    border: 1.5px solid var(--ink);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .guide-bento-card h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+
+  .spec-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 14.5px;
+  }
+
+  .theme-3col,
+  .swatch-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .theme-card-item,
+  .swatch-tile {
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .theme-grad-bar {
+    height: 62px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: var(--border);
+  }
+
+  .swatch-top {
+    height: 46px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: flex-end;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-bottom: var(--border);
+  }
+
+  .swatch-body {
+    padding: 8px 10px;
+    background: var(--white);
+  }
+
+  .swatch-body strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  .swatch-body code {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 960px) {
+    .bento-left-stack,
+    .bento-right-stage {
+      grid-column: span 12;
+    }
+    .combo-stepper {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .wf-mobile-4grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wf-desktop-grid {
+      grid-template-columns: 1fr;
+    }
+    .wf-principles-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .course-map-grid, .manual-food-fields { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .mode-grid-2,
+    .setup-2x2-grid,
+    .mini-food-grid,
+    .veto-2col-grid,
+    .theme-3col,
+    .swatch-3col {
+      grid-template-columns: 1fr;
+    }
+    .combo-stepper {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .home-invite-panel,.collection-wait-panel{background:var(--cream,#fffaf1);border:2px solid var(--ink);border-radius:18px;padding:18px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+  .invite-topline,.invite-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .participant-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .participant-chip{border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px;background:#fff;font-size:13px;font-weight:800}
+  .invite-actions{justify-content:flex-start}
+  .qr-frame{width:120px;flex:none;display:grid;justify-items:center;gap:4px;padding:8px;background:#fff;border:1.5px solid var(--ink);border-radius:10px}
+  .qr-frame img{width:100px;height:100px;object-fit:contain}
+  .qr-frame #inviteQrCode{width:100px;height:100px;display:grid;place-items:center;overflow:hidden;background:#fff}
+  .qr-frame #inviteQrCode canvas,.qr-frame #inviteQrCode img{width:100px!important;height:100px!important;max-width:100%;max-height:100%;image-rendering:pixelated}
+  .room-live-status{margin:10px 0 12px;padding:8px 10px;border:1px dashed #bda987;border-radius:8px;background:#fff9e9;color:var(--ink-muted);font-size:12px;font-weight:800}
+  .room-live-status.error{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .room-live-status.connected{border-color:#7a9d45;background:#eff7df;color:#39551b}
+  .qr-frame small,.invite-copy label,.diet-choice span{font-weight:800}
+  .invite-copy{display:grid;gap:8px;flex:1;min-width:0}
+  .invite-copy input,.manual-food-fields input{width:100%;min-width:0;padding:11px;border:1.5px solid var(--ink);border-radius:9px;background:#fff}
+  .diet-choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+  .diet-choice{display:flex;align-items:center;gap:9px;min-height:52px;padding:11px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;font-weight:700}
+  .diet-choice input{accent-color:var(--red);width:18px;height:18px}
+  .diet-note-field textarea{width:100%;padding:12px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font:inherit}
+  .suggestion-diet-summary{margin:12px 0;padding:10px 12px;background:var(--yolk-soft,#fff0bd);border-radius:10px;font-size:13px;font-weight:800}
+  .manual-food-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px 0}
+  .manual-food-fields button{grid-column:1/-1}
+  .collection-wait-panel{text-align:center;padding:30px 20px}
+  .dance-mascot{font-size:56px;animation:mascot-bounce .7s ease-in-out infinite alternate}
+  @keyframes mascot-bounce{to{transform:translateY(-10px) rotate(-6deg)}}
+  .wait-progress{height:12px;background:#ead9cc;border:1px solid var(--ink);border-radius:20px;overflow:hidden}
+  .wait-progress span{display:block;height:100%;background:var(--red);transition:width .35s}
+  .wait-caption{color:var(--ink-muted);font-size:13px}
+  .final-shortlist-list{display:grid;gap:10px}
+  .final-shortlist-row{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:12px;padding:9px;background:#fff;border:1.5px solid var(--ink);border-radius:12px}
+  .final-shortlist-row img{width:76px;height:66px;object-fit:cover;border-radius:8px}
+  .final-shortlist-row strong,.final-shortlist-row small{display:block}
+  .final-shortlist-row small{margin-top:4px;color:var(--ink-muted)}
+  .remove-dish-btn{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;color:var(--red);font-size:24px;cursor:pointer}
+  .winner-food-photo{display:block;width:min(100%,430px);height:220px;object-fit:cover;border-radius:14px;margin:16px 0}
+  .rank-food-thumb{width:58px;height:52px;object-fit:cover;border-radius:8px}
+  .winner-place-details{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0;padding:14px;background:#fff;border:1.5px solid var(--ink);border-radius:12px}
+  .dance-gif{display:block;width:min(52vw,190px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 14px;border-radius:12px;background:#080808}
+  .vote-wait-panel{min-height:65svh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .shared-dish-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;margin-bottom:10px}
+  .shared-dish-row>img{width:74px;height:68px;object-fit:cover;border-radius:8px}
+  .shared-dish-info strong,.shared-dish-info small{display:block}
+  .shared-dish-info small{margin-top:3px;color:var(--ink-muted);font-size:11px}
+  .splash-controls{display:flex;gap:5px}
+  .splash-controls .choice-btn{min-width:58px;min-height:40px;padding:5px 7px;font-size:11px}
+  .shared-dish-row.splashed{opacity:.68;background:#f0e5e5}
+  .home-how,.mode-grid-2,.setup-2x2-grid,#onlinePrivacyDisclosure{display:none!important}
+  #step3View>.stage-head,#step3View #sharedShortlistPanel{display:none!important}
+  #step5View>:not(.vote-wait-panel){display:none!important}
+  @media(max-width:650px){.diet-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.invite-actions{align-items:flex-start}.invite-copy input{font-size:12px}.manual-food-fields{grid-template-columns:1fr}.manual-food-fields button{grid-column:auto}.winner-food-photo{height:180px}}
+  @media(max-width:640px){
+    html,body{min-width:320px;overflow-x:hidden}
+    .bento-shell{display:block;width:100%;max-width:none;padding:8px 10px calc(24px + env(safe-area-inset-bottom))}
+    .bento-left-stack,.bento-footer,.combo-stepper,.guide-btn{display:none!important}
+    .bento-header{margin-bottom:10px;border-radius:14px}
+    .header-stripe-top{height:5px}
+    .header-inner{padding:8px 12px}
+    .brand-mark{width:34px;height:34px}
+    .brand-title{font-size:20px}
+    .brand-sub{font-size:10px;line-height:1.25}
+    .bento-right-stage{display:block;width:100%}
+    .tile-workspace{min-height:calc(100svh - 74px);padding:16px 14px 18px;border-radius:18px}
+    .stage-head{align-items:flex-start;gap:8px;padding-bottom:12px;margin-bottom:14px}
+    .stage-kicker{font-size:10px}
+    .stage-head h2{font-size:clamp(23px,7vw,30px);line-height:1.05}
+    .stage-sub{font-size:13px;line-height:1.4}
+    .stage-pill-badge{flex:none;font-size:10px;padding:6px 8px}
+    #step1View .stage-head{border:0;padding:0;margin:0 0 12px}
+    #step1View .stage-head h2{font-size:clamp(34px,10vw,46px);letter-spacing:-.04em}
+    #step1View .stage-head .stage-sub{max-width:27ch;font-size:14px}
+    #step1View .home-how,#step1View .mode-grid-2,#step1View .onlinePrivacyDisclosure{display:none!important}
+    #step1View .setup-2x2-grid{display:block;margin-top:10px}
+    #step1View .setup-2x2-grid .sub-bento-field:nth-child(2){display:none}
+    #step1View .setup-2x2-grid .sub-bento-field{padding:9px 12px}
+    #step1View .setup-2x2-grid .sub-bento-field label{margin:0}
+    #step1View .stepper-row{margin-top:8px}
+    .home-invite-panel{padding:12px;margin:10px 0 14px;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+    .invite-topline{align-items:center}
+    #homeParticipantCount{font-size:14px}
+    .participant-chips{gap:6px;margin:10px 0}
+    .participant-chip{padding:6px 9px;font-size:12px}
+    .invite-actions{display:grid;grid-template-columns:1fr;justify-items:center;gap:10px}
+    .qr-frame{width:148px;padding:7px}
+    .qr-frame #inviteQrCode{width:130px;height:130px}
+    .qr-frame #inviteQrCode canvas,.qr-frame #inviteQrCode img{width:130px!important;height:130px!important}
+    .invite-copy{width:100%;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+    .invite-copy label,.invite-copy input,#inviteCopyStatus{grid-column:1/-1}
+    .invite-copy .btn{grid-column:1/-1;width:100%;min-height:46px}
+    #step1View .stage-actions,#step2View .stage-actions,#step2ChoicesView .stage-actions,#step3View .stage-actions,#step4View .stage-actions{
+      position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:16px -14px -18px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--ink);box-shadow:0 -5px 14px rgba(34,24,20,.08)
+    }
+    .stage-actions .btn{flex:1;min-width:0;min-height:48px;padding:9px 10px;font-size:12px}
+    #step1View .stage-actions{display:grid}
+    #step1View .stage-actions span{display:none}
+    .diet-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+    .diet-choice{min-height:72px;align-items:flex-start;padding:12px 10px;font-size:13px}
+    .diet-choice input{flex:none;margin-top:1px}
+    .diet-note-field{margin-top:12px}
+    .diet-note-field textarea{min-height:112px}
+    .diet-privacy-note{font-size:11px;line-height:1.4}
+    .quick-add-row{display:grid;gap:8px}
+    .quick-add-row input{width:100%;min-height:46px}
+    .token-meter{white-space:normal;justify-self:start}
+    .suggestion-diet-summary{font-size:12px}
+    .manual-add-details{margin:10px 0;padding:12px}
+    .manual-food-fields{grid-template-columns:1fr}
+    .manual-food-fields input,.manual-food-fields button{min-height:46px}
+    .mini-food-grid{display:flex;overflow-x:auto;gap:12px;margin:14px -14px 0;padding:0 14px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .food-bento-card{flex:0 0 min(86vw,360px);scroll-snap-align:start;padding:12px}
+    .food-photo{height:210px;object-fit:cover}
+    .food-bento-card h4{font-size:20px}
+    .diet-note{font-size:12px;line-height:1.4}
+    .food-bento-card .tag-strip{gap:5px}
+    .food-bento-card .tag-item{font-size:10px;padding:4px 7px}
+    #step3View .collection-wait-panel{min-height:55svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+    .dance-mascot{font-size:76px}
+    #reviewSharedShortlistBtn{width:100%}
+    .final-shortlist-row{grid-template-columns:68px minmax(0,1fr) 38px;gap:9px;padding:8px}
+    .final-shortlist-row img{width:68px;height:62px}
+    .final-shortlist-row strong{font-size:14px}
+    .final-shortlist-row small{font-size:11px;line-height:1.3}
+    .turn-banner{padding:10px;font-size:12px}
+    .turn-banner span{font-size:11px!important}
+    .veto-card{padding:12px}
+    .veto-card .food-photo{height:170px}
+    .veto-toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .veto-toggle-row .choice-btn{min-height:46px;padding:8px;font-size:11px}
+    .winner-podium{display:block;padding:14px;margin-bottom:12px}
+    .winner-food-photo{width:100%;height:210px;margin:10px 0}
+    .winner-podium h3{font-size:25px}
+    .winner-place-details{grid-template-columns:1fr;gap:3px;padding:11px;font-size:13px}
+    #step6View .stage-actions{display:grid;grid-template-columns:1fr 1fr}
+    #step6View .stage-actions .btn{width:100%}
+    .rank-row{padding:10px;gap:8px}
+    .rank-row>div:first-child{gap:8px!important}
+    .rank-food-thumb{width:48px;height:46px}
+    .rank-pill{padding:4px 8px}
+    .vote-wait-panel{min-height:68svh}
+    .shared-dish-row{grid-template-columns:64px minmax(0,1fr);gap:8px}
+    .shared-dish-row>img{width:64px;height:62px}
+    .shared-dish-info{min-width:0}
+    .splash-controls{grid-column:1/-1;justify-content:flex-end}
+    .splash-controls .choice-btn{flex:1;min-height:42px}
+    #step4View .turn-banner span{font-size:11px!important}
+    #step4View .veto-card{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+    #step4View .veto-card>div:first-child{display:grid;grid-template-columns:68px minmax(0,1fr);gap:3px 9px;align-items:center}
+    #step4View .veto-card .food-photo{grid-row:1/4;width:68px;height:64px;margin:0;border-radius:8px}
+    #step4View .veto-card h4{font-size:14px!important;margin:0!important}
+    #step4View .veto-card .diet-note{grid-column:2;font-size:10px}
+    #step4View .veto-toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    #step4View .veto-toggle-row .choice-btn{min-height:42px;padding:7px;font-size:12px}
+    #step6View{display:flex;flex-direction:column}
+    #step6View>#resultSummaryCard{order:2}
+    #step6View>#tieControlPanel,#step6View>#noClearFitPanel{display:none!important}
+    #step6View>#resultRankingList{order:3}
+    #step6View>#winnerPlaceDetails{order:4}
+    #step6View>.stage-actions{order:5}
+  }
+</style>
+</head>
+<body data-theme="mango">
+
+  <div id="dishRevealToast" class="dish-reveal-toast hidden" role="status" aria-live="polite"><img id="dishRevealImage" alt=""><span><strong>New dish unlocked</strong><br><span id="dishRevealName"></span></span></div>
+<div class="bento-shell" id="appWorkspace">
+
+    <!-- TOP FAST-FOOD HEADER BAR -->
+    <header class="bento-tile bento-header">
+      <div class="header-stripe-top" aria-hidden="true"></div>
+      <div class="header-inner">
+        <a href="#start" class="brand-lockup" id="brandHome">
+          <span class="brand-mark" aria-hidden="true">ĂN</span>
+          <span>
+            <span class="brand-title">Ăn't</span>
+            <span class="brand-sub">Share dislikes privately · Move from decision to destination</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button type="button" class="guide-btn" id="openSpecModal" aria-haspopup="dialog" aria-controls="specModal">
+            Course Map &amp; Product Guide
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LEFT COLUMN: PROMO BOARD & ORDER TRAY RECEIPT -->
+    <aside class="bento-left-stack" aria-label="Core promise and active session tray">
+      <section class="bento-tile tile-hero">
+        <div class="tile-hero-top">
+          <span class="promo-ribbon">Tabletop Ritual</span>
+          <span class="yolk-stamp">Least Vetoed Ranking</span>
+        </div>
+
+        <div class="tile-hero-center">
+          <div class="bowl-medallion" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 176 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M56 36C56 26 65 23 65 14" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M88 31C88 21 97 18 97 9" stroke="#E63422" stroke-width="5" stroke-linecap="round"/>
+              <path d="M120 36C120 26 129 23 129 14" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M36 46L146 32" stroke="#221814" stroke-width="5" stroke-linecap="round"/>
+              <path d="M38 56L148 45" stroke="#6E422C" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="88" cy="88" rx="54" ry="15" fill="#FFE699" stroke="#221814" stroke-width="3"/>
+              <path id="svgBowlBody" d="M34 88C34 123 56 142 88 142C120 142 142 123 142 88H34Z" fill="#E63422" stroke="#221814" stroke-width="3"/>
+              <path d="M38 97H138" stroke="#FFD23F" stroke-width="4" stroke-linecap="round"/>
+              <rect id="svgBowlFoot" x="65" y="142" width="46" height="10" rx="2" fill="#FFD23F" stroke="#221814" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="tile-hero-copy">
+            <h1>Share dislikes privately.</h1>
+            <p>Choose a meal or nearby venue without defending a preference in front of friends.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDER TRAY RECEIPT -->
+      <section class="bento-tile tile-receipt" aria-live="polite">
+        <div class="receipt-banner">
+          <h2>Session Order Tray</h2>
+          <span class="live-badge" id="recStepBadge">Step 1 of 6</span>
+        </div>
+
+        <div class="receipt-body">
+          <div class="receipt-rows">
+            <div class="receipt-row">
+              <span>Mode</span>
+              <strong id="recMode">Pass-and-Play</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Room / Storage</span>
+              <strong id="recRoomCode">On-device only</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Location / Preset</span>
+              <strong id="recLocation">Campus Main Gate</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Active Filters</span>
+              <strong id="recFilters">None</strong>
+            </div>
+          </div>
+
+          <div class="receipt-counters">
+            <div class="counter-box">
+              <b id="recCandidateCount">8 options</b>
+              <small>Shortlist</small>
+            </div>
+            <div class="counter-box">
+              <b id="recProgressCount">0 of 4</b>
+              <small>Submitted</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT MAIN STAGE: 6-STEP JOURNEY -->
+    <main class="bento-right-stage" id="workspaceStage">
+
+      <!-- 6-STEP COMBO BAR -->
+      <nav class="combo-stepper" aria-label="Decision steps">
+        <div class="step-tab active" data-step-ind="1"><b>1. Home</b>Room</div>
+        <div class="step-tab" data-step-ind="2"><b>2. Diet</b>Needs</div>
+        <div class="step-tab" data-step-ind="3"><b>3. Suggestions</b>Add dishes</div>
+        <div class="step-tab" data-step-ind="4"><b>4. Shortlist</b>Confirm</div>
+        <div class="step-tab" data-step-ind="5"><b>5. Vote</b>Private turns</div>
+        <div class="step-tab" data-step-ind="6"><b>6. Winner</b>Results</div>
+      </nav>
+
+      <section class="bento-tile tile-workspace">
+
+        <!-- =========================================================
+             STEP 1: START (CHOOSE MODE, GROUP SIZE, OR JOIN ONLINE ROOM)
+             ========================================================= -->
+        <div id="step1View">
+          <div class="stage-head">
+            <div>
+              <span class="stage-kicker">Ăn’t · Phòng ăn</span>
+              <h2>Ăn gì hôm nay?</h2>
+              <p class="stage-sub">Một vòng chọn món nhanh cho cả nhóm.</p>
+            </div>
+            <span class="stage-pill-badge">No sign-up needed</span>
+          </div>
+
+
+
+          <div class="home-invite-panel">
+            <div class="invite-topline"><strong id="homeParticipantCount">0 people joined</strong><span id="homeRoomCodeBadge" class="stage-pill-badge">Room · ------</span></div>
+            <div id="homeParticipantChips" class="participant-chips"></div>
+            <div id="roomLiveStatus" class="room-live-status" role="status" aria-live="polite">Đang kết nối phòng...</div>
+            <div class="invite-actions"><div class="qr-frame"><div id="inviteQrCode" aria-label="QR code to join this room"></div><small>Quét để tham gia</small></div><div class="invite-copy"><label for="inviteLinkInput">Link phòng</label><input id="inviteLinkInput" type="text" readonly><button type="button" class="btn btn-secondary" id="copyInviteLinkBtn">Sao chép link</button><span id="inviteCopyStatus" aria-live="polite"></span></div></div>
+          </div>
+
+          <div class="home-how" aria-label="How it works">
+            <div class="home-how-card"><span class="home-how-number">01</span><div><strong>Build a shortlist</strong><small>Pick dishes everyone can consider.</small></div></div>
+            <div class="home-how-card"><span class="home-how-number">02</span><div><strong>Veto in private</strong><small>Each person can skip any number.</small></div></div>
+            <div class="home-how-card"><span class="home-how-number">03</span><div><strong>Choose together</strong><small>See the ranking after every turn.</small></div></div>
+          </div>
+
+          <div class="mode-grid-2">
+            <button type="button" class="combo-mode-card selected" id="selectModeLocal" aria-pressed="true">
+              <div>
+                <span class="combo-num-tag">Mode 01 · On-Device</span>
+                <h3>Pass-and-Play</h3>
+                <p>Pass one phone around. The privacy cover clears each turn; everyone can veto as many dishes as they like.</p>
+              </div>
+              <strong style="font-size:13px;color:var(--red);">Session stays on device</strong>
+            </button>
+
+            <button type="button" class="combo-mode-card" id="selectModeOnline" aria-pressed="false">
+              <div>
+                <span class="combo-num-tag">Mode 02 · Join Code</span>
+                <h3>Online Room</h3>
+                <p>Create a shared room and invite everyone with the QR code or join link. Participants and anonymous votes update across phones.</p>
+              </div>
+              <strong style="font-size:13px;color:var(--red);">Live room · QR invite</strong>
+            </button>
+          </div>
+
+          <div class="setup-2x2-grid">
+            <div class="sub-bento-field">
+              <label for="groupSizeInput">People (Group size) <span>2 to 12</span></label>
+              <div class="stepper-row">
+                <button type="button" class="adj-btn" id="minusPeopleBtn" aria-label="Decrease group size">−</button>
+                <input id="groupSizeInput" type="number" min="2" max="12" value="4" inputmode="numeric">
+                <button type="button" class="adj-btn" id="plusPeopleBtn" aria-label="Increase group size">＋</button>
+              </div>
+            </div>
+
+            <div class="sub-bento-field">
+              <label for="joinRoomCodeInput">Join existing Online Room <span>Optional short code</span></label>
+              <div class="join-input-group">
+                <input id="joinRoomCodeInput" class="join-code-input" type="text" maxlength="8" placeholder="ROOM CODE">
+                <button type="button" class="btn btn-secondary" id="joinRoomBtn" style="min-height:48px;padding:8px 14px;">Join</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="onlinePrivacyDisclosure" class="notice-box hidden">
+            <strong>Online Room:</strong> Participants join through this room link. Live sync requires the Supabase setup supplied with this updated project; private ballots are aggregated before they are shown.
+          </div>
+
+          <div id="step1Error" class="inline-feedback hidden" role="alert"></div>
+
+          <div class="stage-actions">
+            <span style="font-size:13px;font-weight:700;color:var(--ink-muted);">Share the QR or room link with your group.</span>
+            <button type="button" class="btn btn-primary" id="startDecisionBtn">Bắt đầu →</button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             STEP 2: CONTEXT (LOCATION / PRESET / FILTERS / DETERMINISTIC PARSER)
+             ========================================================= -->
+        <div id="step2View" class="hidden">
+          <div class="stage-head"><div><span class="stage-kicker">Step 2 · Sở thích cá nhân</span><h2>Bạn ăn được những gì?</h2><p class="stage-sub">Chọn dị ứng, chế độ ăn hoặc ghi chú riêng.</p></div><span class="stage-pill-badge">Riêng tư</span></div>
+          <span id="dietParticipantNumber" class="hidden" aria-hidden="true"></span>
+          <div class="diet-choice-grid" id="dietChoiceGrid">
+            <label class="diet-choice"><input type="checkbox" value="Vegetarian"><span>Ăn chay</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Vegan"><span>Thuần chay</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Halal"><span>Halal</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Gluten allergy"><span>Dị ứng gluten</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Dairy allergy"><span>Dị ứng sữa</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Nut allergy"><span>Dị ứng hạt</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Seafood allergy"><span>Dị ứng hải sản</span></label>
+            <label class="diet-choice"><input type="checkbox" value="Other allergy"><span>Dị ứng khác</span></label>
+          </div>
+          <div class="sub-bento-field diet-note-field"><label for="dietNoteInput">Không ăn / ghi chú <span>Optional</span></label><textarea id="dietNoteInput" rows="3" maxlength="180" placeholder="For example: no shrimp paste, sesame allergy..."></textarea></div>
+          <div class="notice-box diet-privacy-note">Dietary notes help the group review options. Restaurant ingredients can vary; verify serious allergies directly with the restaurant.</div>
+          <div class="stage-actions"><button type="button" class="btn btn-ghost" id="dietSkipBtn">Đi tiếp / không chọn</button><button type="button" class="btn btn-primary" id="dietContinueBtn">Tiếp tục →</button></div>
+        </div>
+
+        <div id="step2ChoicesView" class="discover-shortlist-panel hidden">
+          <div class="stage-head">
+            <div>
+              <span class="stage-kicker">Step 3 · Suggestions</span>
+              <h2>Gợi ý món ăn</h2>
+              <p class="stage-sub">Chọn món bạn muốn thêm hoặc tự nhập món của bạn.</p>
+              <strong id="suggestionParticipantNumber" class="hidden">Món bạn muốn ăn</strong>
+            </div>
+            <span class="stage-pill-badge" id="step3CountBadge">8 options</span>
+          </div>
+
+          <div class="quick-add-row" style="margin-top:0;">
+            <input id="dishSearchInput" type="search" placeholder="Search dishes, e.g. cơm tấm, Korean, vegan..." aria-label="Search dishes">
+            <span class="token-meter" id="searchTokenMeter" aria-live="polite">Search estimate: 0 tokens · demo meter</span>
+          </div>
+          <div class="suggestion-diet-summary" id="dietProfilesSummary">Sở thích ăn uống đã lưu</div>
+          <details class="manual-add-details"><summary>Add a dish or recommend a restaurant</summary>
+            <div class="manual-food-fields">
+              <input id="manualCandidateInput" type="text" maxlength="60" placeholder="Dish name (required)">
+              <input id="manualRestaurantInput" type="text" maxlength="80" placeholder="Restaurant (optional)">
+              <label class="mobile-photo-label" for="manualImageInput">Add a photo (optional)</label><input id="manualImageInput" type="file" accept="image/*" capture="environment" aria-label="Choose a food photo">
+              <button type="button" class="btn btn-secondary" id="addCandidateBtn">＋ Add món</button>
+            </div>
+          </details>
+
+          <div class="notice-box" style="margin-top:12px;"><strong>Diet note:</strong> Tags are starter guidance; recipes and allergens vary by restaurant. Please confirm directly with the restaurant, especially for allergies or strict diets.</div>
+          <div id="emptyListNotice" class="notice-box hidden">
+            <strong>Empty list:</strong> No pilot entries match all active filters. Add a suggestion above or clear constraints.
+          </div>
+
+          <div class="mini-food-grid" id="candidateListGrid"></div>
+
+          <div id="step3Error" class="inline-feedback hidden" role="alert"></div>
+
+          <div class="stage-actions">
+            <button type="button" class="btn btn-ghost" id="backToStep2Btn">↑ Location &amp; filters</button>
+            <button type="button" class="btn btn-primary" id="confirmCandidatesBtn">Xong · đi tiếp →</button>
+          </div>
+        </div>
+
+
+        <div id="step3View" class="hidden">
+          <div class="stage-head"><div><span class="stage-kicker">Step 4 · Đang chờ</span><h2>Chờ mọi người thêm món</h2><p class="stage-sub">Danh sách chung sẽ mở khi mọi người hoàn tất.</p></div><span class="stage-pill-badge" id="shortlistCountBadge">0 món</span></div>
+          <div id="collectionWaitPanel" class="collection-wait-panel">
+            <img class="dance-gif" src="./assets/chikpanzee-dance.gif" alt="Chikpanzee đang nhảy múa"><h2>Chờ mọi người thêm món</h2><p id="contributionCountText">1 / 4 người đã thêm món</p><div class="wait-progress"><span id="contributionProgress"></span></div><p class="wait-caption">Danh sách chung sẽ mở khi mọi người hoàn tất.</p><button type="button" class="btn btn-primary hidden" id="reviewSharedShortlistBtn">Xem danh sách món →</button>
+          </div>
+          <div id="sharedShortlistPanel" class="hidden">
+            <div id="groupReviewList" class="final-shortlist-list"></div>
+            <div id="groupSetupError" class="inline-feedback hidden" role="alert"></div>
+            <div class="stage-actions"><button type="button" class="btn btn-ghost" id="backToDiscoverBtn">← Thêm món</button><button type="button" class="btn btn-primary" id="beginVetoRoundBtn">Chốt món · start voting →</button></div>
+          </div>
+        </div>
+
+        <div id="step4View" class="hidden">
+          <div class="stage-head">
+            <div>
+              <span class="stage-kicker" id="turnKicker">Step 5 · Keep or Splash</span>
+              <h2 id="turnTitle">Món nào bạn muốn ăn?</h2>
+              <p class="stage-sub" id="turnSub">Keep món muốn ăn · Splash món không chọn.</p>
+            </div>
+            <span class="stage-pill-badge" id="turnAvoidBadge">0 avoided</span>
+          </div>
+
+          <div class="turn-banner">
+            <strong id="turnBannerProgress">Danh sách món chung</strong>
+            <span style="font-size:13px;font-weight:700;">Keep hoặc Splash cho từng món</span>
+          </div>
+
+          <!-- Ballot Selection List -->
+          <div id="ballotCardsWrap" class="veto-2col-grid"></div>
+
+          <!-- Private Review Box before Submit -->
+          <div id="ballotReviewBox" class="notice-box hidden" style="margin-top:14px;background:var(--yolk-soft);border:2px solid var(--ink);"></div>
+          <button type="button" id="reviewBallotBtn" class="hidden" aria-hidden="true"></button>
+
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="submitPrivateBallotBtn">Chốt món →</button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             STEP 5: HAND-OFF (PASS-AND-PLAY) OR ROOM STATUS (ONLINE ROOM)
+             ========================================================= -->
+        <div id="step5View" class="hidden">
+          <div class="vote-wait-panel">
+            <img class="dance-gif" src="./assets/chikpanzee-dance.gif" alt="Chikpanzee đang nhảy múa">
+            <h2>Chờ mọi người chốt món</h2>
+            <p id="voteWaitCount">1 / 4 người đã gửi lựa chọn</p>
+            <div class="wait-progress"><span id="voteWaitProgress"></span></div>
+            <p class="wait-caption">Kết quả sẽ hiện khi cả phòng hoàn tất.</p>
+          </div>
+          <div class="stage-head">
+            <div>
+              <span class="stage-kicker">Step 4 · Private Turn · Privacy Cover</span>
+              <h2 id="step5Title">Neutral hand-off screen</h2>
+              <p class="stage-sub" id="step5Sub">The previous ballot has been cleared. Pass the device to the next participant.</p>
+            </div>
+            <span class="stage-pill-badge" id="step5Badge">Ballots hidden</span>
+          </div>
+
+          <!-- Pass-and-Play Neutral Hand-off -->
+          <div id="passHandoffPanel" class="handoff-cover hidden">
+            <div style="display:inline-block;background:var(--ink);color:var(--yolk);padding:4px 12px;border-radius:4px;font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">
+              Previous Turn Hidden
+            </div>
+            <h3 id="handoffHeading">Pass the device to Person 2 of 4</h3>
+            <p style="max-width:520px;margin:0 auto 14px;font-size:14.5px;color:var(--ink-muted);">
+              Previous choices are cleared. Hand over the device when the next participant is ready; no earlier votes are shown.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;">
+              <button type="button" class="btn btn-primary" id="nextPersonTurnBtn">Reveal next turn →</button>
+              <button type="button" class="btn btn-ghost" id="switchToOnlineBtn">Switch to Online Room</button>
+            </div>
+          </div>
+
+          <!-- Online Room Status View -->
+          <div id="onlineRoomPanel" class="room-status-box hidden">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <span style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Online Room Join Code</span>
+                <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--red);letter-spacing:0.12em;" id="onlineCodeDisplay">VETO24</div>
+              </div>
+              <div style="text-align:right;">
+                <strong style="font-family:var(--font-display);font-size:22px;" id="onlineCountDisplay">1 of 4 submitted</strong>
+                <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">Ballots hidden · No names or vote traces</div>
+              </div>
+            </div>
+
+            <div class="slot-pills" id="onlineSlotsWrap"></div>
+            <div class="live-room-board"><div class="live-room-heading"><strong>Live room pulse</strong><span>Most declined · HP falls with each veto</span></div><div id="liveRoomBoard" aria-live="polite"></div></div>
+
+            <div class="notice-box">
+              Live room: only anonymous dish totals and HP are shared. Individual choices remain private, and the final ranking appears after everyone submits.
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="button" class="btn btn-secondary" id="openMyOnlineBallotBtn">Submit from my phone</button>
+              <button type="button" class="btn btn-primary" id="simulateNextMemberBtn" style="display:none" aria-hidden="true" tabindex="-1">Simulate live update</button>
+              <button type="button" class="btn btn-ghost" id="cancelStalledRoomBtn">Cancel / mark incomplete</button>
+            </div>
+          </div>
+
+          <!-- Incomplete Room Failure State -->
+          <div id="incompleteRoomNotice" class="handoff-cover hidden" style="background:var(--red-soft);border-color:var(--red);">
+            <div style="display:inline-block;background:var(--red);color:#FFFFFF;padding:4px 12px;border-radius:4px;font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">
+              Incomplete-Status Notice            </div>
+            <h3>Room closed before all ballots were submitted</h3>
+            <p style="max-width:520px;margin:0 auto 16px;font-size:14.5px;">
+              Partial results are never revealed as a completed group decision. Start a new round or switch to Pass-and-Play.
+            </p>
+            <button type="button" class="btn btn-primary" id="restartAfterIncompleteBtn">Start new decision</button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             STEP 6: RESULT (LEAST VETOED, VISIBLE TIE, NO CLEAR FIT, MAP LINK)
+             ========================================================= -->
+        <div id="step6View" class="hidden">
+          <div class="stage-head">
+            <div>
+              <span class="stage-kicker" id="resultKicker">Step 7 · Winner</span>
+              <h2 id="resultHeading">Món is da winner!</h2>
+              <p class="stage-sub" id="resultSub">Only shown after the room finishes voting.</p>
+            </div>
+            <span class="stage-pill-badge" id="resultCompletionBadge">4 of 4 complete</span>
+          </div>
+
+          <div id="resultSummaryCard"></div>
+
+          <!-- Tie / Finalist Round Controls -->
+          <div id="tieControlPanel" class="notice-box hidden" style="margin-bottom:14px;background:var(--yolk-soft);border:2px solid var(--ink);">
+            <strong>Visible tie state:</strong> Multiple options share the lowest veto count. Accept the tie or run one anonymous preference round among finalists.
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+              <button type="button" class="btn btn-secondary" id="acceptTieBtn" style="min-height:42px;padding:6px 14px;font-size:13.5px;">Accept tie</button>
+              <button type="button" class="btn btn-primary" id="runFinalistRoundBtn" style="min-height:42px;padding:6px 14px;font-size:13.5px;">Private finalist round</button>
+            </div>
+          </div>
+
+          <!-- All Options Vetoed ("No clear fit") -->
+          <div id="noClearFitPanel" class="notice-box hidden" style="margin-bottom:14px;background:var(--red-soft);border:2px solid var(--red);">
+            <strong>No clear fit:</strong> Every option received at least one veto. Revise constraints or start a new shortlist.
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="reviseConstraintsBtn" style="min-height:42px;padding:6px 14px;font-size:13.5px;">Revise constraints</button>
+            </div>
+          </div>
+
+          <div class="winner-place-details" id="winnerPlaceDetails"></div>
+          <div class="ranking-list" id="resultRankingList"></div>
+
+          <div class="stage-actions">
+            <button type="button" class="btn btn-ghost" id="tryAgainBtn">New round</button>
+            <a id="openMapLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">go to map ↗</a>
+          </div>
+        </div>
+
+
+
+      </section>
+</main>
+
+    <!-- BOTTOM FOOTER -->
+    <footer class="bento-tile bento-footer">
+      <span><strong>Ăn't</strong> · Share dislikes privately, see a workable shortlist together, and move from decision to destination.</span>
+      <button type="button" class="footer-guide-link" id="footerGuide">Course Map, Product Guide &amp; Themes ↗</button>
+    </footer>
+
+  </div>
+
+  <!-- SPECIFICATION, DATA MODEL, RISK REGISTER & THEME MODAL -->
+  <div class="modal-overlay hidden" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-window">
+      <div class="modal-head">
+        <h2 id="modalHeading">Ăn't — Course Map, Product Guide &amp; Themes</h2>
+        <button type="button" class="btn btn-ghost" id="closeSpecModal" style="min-height:42px;padding:6px 14px;">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="all">All Sections</button>
+        <button type="button" class="modal-tab" data-tab="course">Course Map</button>
+        <button type="button" class="modal-tab" data-tab="overview">MVP &amp; Journey</button>
+        <button type="button" class="modal-tab" data-tab="tech">Tech, AI &amp; Privacy</button>
+        <button type="button" class="modal-tab" data-tab="appendix">Appendix A &amp; C</button>
+        <button type="button" class="modal-tab" data-tab="theme">Palette &amp; Themes</button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="guide-bento-card" data-section="course">
+          <span class="guide-kicker">Ăn't Learning Path · Course Map</span>
+          <h3>Build, price and ship an AI wrapper</h3>
+          <p>Short lessons that turn the idea into a useful, trustworthy product.</p>
+          <div class="course-map-grid">
+            <article><b>01 · The landscape</b><ul><li>What a “wrapper” is</li><li>The value stack</li><li>Wrapper archetypes</li><li>Thin vs thick wrappers</li></ul></article>
+            <article><b>02 · How LLM APIs work</b><ul><li>Anatomy of an API call</li><li>Tokens explained</li><li>Context, memory and RAG</li><li>Choosing a model</li><li>Beyond text</li></ul></article>
+            <article><b>03 · Tokenomics</b><ul><li>Cost per call</li><li>Pricing models</li><li>Margin and the heavy user</li><li>Cost controls</li><li>Pricing for clients</li></ul></article>
+            <article><b>04 · Building and shipping</b><ul><li>The minimum stack</li><li>Building with Claude Code and Codex</li><li>Prompt as product</li><li>Risk, ethics and trust</li></ul></article>
+            <article><b>05 · Synthesis</b><ul><li>Start here</li><li>Idea Picker</li><li>Case walkthrough</li><li>Glossary</li><li>Summary</li></ul></article>
+          </div>
+        </div>
+
+        <div class="guide-bento-card" data-section="overview">
+          <span class="guide-kicker">Journey &amp; Decision Logic</span>
+          <h3>6-Step Flow &amp; Interaction Direction</h3>
+          <ol class="spec-list">
+            <li>Choose Pass-and-Play or Online Room; set group size.</li>
+            <li>Set location and context. If location is declined, choose a campus/district preset or enter suggestions manually.</li>
+            <li>Review nearby options, add/remove candidates, and confirm the final set.</li>
+            <li>Each person privately marks any number of options they would rather avoid, reviews, then submits. No interim tally appears.</li>
+            <li>After all submissions, sort by ascending veto count. A tie remains visibly tied; the group may accept it or run one anonymous preference round among finalists.</li>
+            <li>The result says “least vetoed,” not “everyone agrees.” If every option receives vetoes, show “no clear fit” and offer a new round or revised constraints. If an online room stalls, cancel or close it with an incomplete-status notice; never present partial results as a completed group decision.</li>
+          </ol>
+        </div>
+
+        <div class="guide-bento-card" data-section="tech">
+          <span class="guide-kicker">Technical Plan, AI &amp; Privacy</span>
+          <h3>Architecture &amp; Privacy Guardrails</h3>
+          <ul class="spec-list">
+            <li><strong>Front end:</strong> React + Vite, responsive components; public web hosting; GitHub for source, issues and release history.</li>
+            <li><strong>Location/data:</strong> Optional browser geolocation; versioned local JSON with coordinates, source/check date, dish and known-amenity tags; Haversine distance; campus/district fallback.</li>
+            <li><strong>Online mode:</strong> A small backend such as Supabase stores temporary sessions, candidates and submitted ballots. Use random session/participant tokens, restrictive access and server-side aggregation; clients must not read individual ballots.</li>
+            <li><strong>AI beyond a wrapper:</strong> Parse “raining, low budget, need AC near campus” into a reviewable filter schema. AI must not invent venue facts. Week 8 uses a deterministic keyword/tag parser; AI integration is a stretch after the core flow works.</li>
+            <li><strong>Privacy:</strong> Location stays on-device for local ranking. Online ballots are hidden from other participants, not necessarily from infrastructure. Minimize logs, explain privacy, expire session data, and never send coordinates or ballot content to AI. Preserve local mode if realtime/AI fails.</li>
+          </ul>
+        </div>
+
+        <div class="guide-bento-card" data-section="appendix">
+          <span class="guide-kicker">Appendix C · Evidence Log, Data Model &amp; Risk Register</span>
+          <h3>Phụ lục C · Nhật ký bằng chứng và rủi ro kỹ thuật</h3>
+          <ul class="spec-list">
+            <li><strong>Evidence log protocol:</strong> After each interview or test, record participant code, method/mode, group context, observed behavior, direct quote with consent, design implication and open question. Separate observation from interpretation.</li>
+            <li><strong>Venue record:</strong> id, name, coordinates, source/check date, dish tags, amenity tags with known/unknown status, map query.</li>
+            <li><strong>Session:</strong> random id, mode, candidate ids, expected participant count, status and expiry.</li>
+            <li><strong>Ballot:</strong> session id, random participant token, vetoed candidate ids, submitted time; no name, email or account.</li>
+            <li><strong>Aggregate:</strong> candidate id, veto count, completion count and tie state; returned only after the round closes.</li>
+            <li><strong>Local vs Online storage:</strong> Local mode session stays on device. Online mode needs temporary server storage; disclose this before joining and expire data after completion.</li>
+            <li><strong>Key risks &amp; responses:</strong> Shared-device privacy weaker than expected → clear each turn, neutral hand-off, no early tally, state physical privacy limit. GPS denial or stale venue data → presets/manual suggestions, source/check date, unknown tags and map-search fallback. Online room stalls/guessed → short-lived codes, size limits, server validation, no ballot reads, cancel/incomplete state. AI misreads context/invents amenities → rules-first, strict filter schema, user review; AI never writes venue facts. Scope slips → freeze MVP after Week 6; complete both voting modes before AI/live Places.</li>
+          </ul>
+        </div>
+
+        <div class="guide-bento-card" data-section="theme">
+          <span class="guide-kicker">Color Palette Presets</span>
+          <h3>Switch Palette Theme</h3>
+          <div class="theme-3col">
+            <div class="theme-card-item">
+              <div class="theme-grad-bar" style="background:linear-gradient(135deg,#E63422 0%,#FF9F1C 100%);">
+                <span>Spicy Mango</span>
+                <span>Default</span>
+              </div>
+              <div style="padding:10px;">
+                <button type="button" class="btn btn-secondary modal-apply-btn" data-set-theme="mango" style="min-height:40px;font-size:13px;width:100%;">Active Theme</button>
+              </div>
+            </div>
+
+            <div class="theme-card-item">
+              <div class="theme-grad-bar" style="background:linear-gradient(135deg,#E82555 0%,#FF9E2C 100%);">
+                <span>Pitaya Yuzu</span>
+              </div>
+              <div style="padding:10px;">
+                <button type="button" class="btn btn-ghost modal-apply-btn" data-set-theme="pitaya" style="min-height:40px;font-size:13px;width:100%;">Apply Pitaya Yuzu</button>
+              </div>
+            </div>
+
+            <div class="theme-card-item">
+              <div class="theme-grad-bar" style="background:linear-gradient(135deg,#D92B3A 0%,#F79D3E 100%);">
+                <span>Brioche Toast</span>
+              </div>
+              <div style="padding:10px;">
+                <button type="button" class="btn btn-ghost modal-apply-btn" data-set-theme="matcha" style="min-height:40px;font-size:13px;width:100%;">Apply Brioche Toast</button>
+              </div>
+            </div>
+          </div>
+          <div class="swatch-3col" id="modalSwatchGrid"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* =========================================================
+   VERSIONED LOCAL PILOT DATASET (WITH COORDINATES, SOURCE/CHECK DATE,
+   DISH TAGS, AND EXPLICIT KNOWN/UNKNOWN AMENITY STATUS)
+   ========================================================= */
+const PRESET_COORDS = {
+  campus_gate: { label: "Campus Main Gate (Preset)", lat: 10.7292, lng: 106.6958 },
+  south_district: { label: "South Campus District (Preset)", lat: 10.7325, lng: 106.7012 },
+  central_square: { label: "Central Market District (Preset)", lat: 10.7721, lng: 106.6983 }
+};
+
+const PILOT_VENUES = [
+  { id:"v1", name:"Cơm tấm sườn trứng", lat:10.7298, lng:106.6963, sourceDate:"Starter dish · sample venue details", dishTags:["Vietnamese", "Grilled pork", "Rice"], dietTags:["Contains pork", "Dairy-free option"], image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85", amenities:{budget:"known",ac:"unknown",walking:"known"}, mapQuery:"cơm tấm near campus" },
+  { id:"v2", name:"Bánh mì thịt nướng", lat:10.7303, lng:106.6969, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Vietnamese", "Quick bite", "Bánh mì"], dietTags:["Contains gluten", "Vegan filling available"], image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85", amenities:{budget:"known",ac:"unknown",walking:"known"}, mapQuery:"bánh mì near campus" },
+  { id:"v3", name:"Gà rán Hàn Quốc", lat:10.7290, lng:106.6954, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Korean", "Crispy chicken", "Shareable"], dietTags:["Contains meat", "Gluten likely"], image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85", amenities:{budget:"known",ac:"unknown",walking:"known"}, mapQuery:"Korean fried chicken near campus" },
+  { id:"v4", name:"Tokbokki phô mai", lat:10.7315, lng:106.6974, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Korean", "Spicy", "Street food"], dietTags:["Vegetarian option", "Contains dairy"], image:"https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=900&q=85", amenities:{budget:"unknown",ac:"known",walking:"known"}, mapQuery:"tteokbokki near campus" },
+  { id:"v5", name:"Phở bò", lat:10.7322, lng:106.6980, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Vietnamese", "Noodle soup", "Comfort food"], dietTags:["Contains beef", "Gluten-free option"], image:"https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=85", amenities:{budget:"known",ac:"known",walking:"known"}, mapQuery:"phở bò near campus" },
+  { id:"v6", name:"Bún đậu mắm tôm", lat:10.7340, lng:106.7001, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Vietnamese", "Tofu", "Shareable"], dietTags:["Contains pork", "Vegetarian version available"], image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85", amenities:{budget:"known",ac:"unknown",walking:"unknown"}, mapQuery:"bún đậu mắm tôm near campus" },
+  { id:"v7", name:"Mì trộn cay", lat:10.7358, lng:106.7024, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Korean-inspired", "Noodles", "Spicy"], dietTags:["Vegan option", "Contains gluten"], image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85", amenities:{budget:"unknown",ac:"known",walking:"unknown"}, mapQuery:"spicy noodles near campus" },
+  { id:"v8", name:"Lẩu nhóm", lat:10.7392, lng:106.7048, sourceDate:"Student meal pick · Photo: Unsplash", dishTags:["Vietnamese", "Hot pot", "Group meal"], dietTags:["Meat and vegan broth options"], image:"https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85", amenities:{budget:"unknown",ac:"known",walking:"unknown"}, mapQuery:"hot pot near campus" }
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+/* On-device Haversine distance in kilometers */
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const toRad = deg => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function generateRoomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function generateParticipantToken() {
+  return "tok_" + Math.random().toString(36).slice(2, 10);
+}
+
+/* =========================================================
+   SESSION STATE (NO NAMES, EMAILS, AVATARS, OR ACCOUNTS)
+   ========================================================= */
+const state = {
+  step: 1,
+  privateScreen: "ballot",
+  winningCandidateId: null,
+  mode: "online",
+  groupSize: 4,
+  roomCode: "",
+  roomStatus: "open", // "open" | "incomplete" | "closed"
+  usingDeviceGps: false,
+  originLat: PRESET_COORDS.campus_gate.lat,
+  originLng: PRESET_COORDS.campus_gate.lng,
+  locationLabel: PRESET_COORDS.campus_gate.label,
+  filters: {
+    budget: false,
+    ac: false,
+    walking: false
+  },
+  customCandidates: [],
+  searchTokensUsed: 0,
+  searchQuery: "",
+  dietProfiles: [],
+  currentDietIndex: 0,
+  currentSuggestionIndex: 0,
+  suggestionsSubmitted: 0,
+  selectedCandidateIds: new Set(),
+  ballots: [], // { token, vetoedIds: [] }
+  currentTurnIndex: 0, // 0-based for Pass-and-Play
+  currentDraftVetoes: new Set(),
+  finalistRoundActive: false,
+  finalistIds: null,
+  tieAccepted: false
+};
+
+function getAllCandidatesWithDistance() {
+  const combined = [...PILOT_VENUES, ...state.customCandidates];
+  return combined
+    .map(item => {
+      const distKm =
+        typeof item.lat === "number" && typeof item.lng === "number"
+          ? haversineKm(state.originLat, state.originLng, item.lat, item.lng)
+          : null;
+      return { ...item, distKm };
+    })
+    .sort((a, b) => {
+      if (a.distKm === null && b.distKm === null) return 0;
+      if (a.distKm === null) return 1;
+      if (b.distKm === null) return -1;
+      return a.distKm - b.distKm;
+    });
+}
+
+function matchesActiveFilters(venue) {
+  if (state.filters.budget && venue.amenities.budget !== "known") return false;
+  if (state.filters.ac && venue.amenities.ac !== "known") return false;
+  if (state.filters.walking && venue.amenities.walking !== "known") return false;
+  return true;
+}
+
+function formatDietFit(venue) {
+  const listed = (venue.dietTags || []).join(" · ");
+  const needs = [...new Set(state.dietProfiles.flatMap(profile => profile?.tags || []))];
+  if (!needs.length) return listed || "Diet details not verified";
+  const facts = (venue.dietTags || []).join(" ").toLocaleLowerCase("vi");
+  const fit = needs.map(need => {
+    if (/allergy|dị ứng/i.test(need)) return need + ": confirm with restaurant";
+    const lower = need.toLocaleLowerCase("vi");
+    const key = lower.includes("vegan") ? "vegan" : lower.includes("vegetarian") ? "vegetarian" : lower;
+    return need + ": " + (facts.includes(key) ? "listed" : "not confirmed");
+  });
+  return (listed ? listed + " · " : "") + "Group fit: " + fit.join("; ");
+}
+
+function syncOrderTray() {
+  $("#recStepBadge").textContent = `Step ${state.step} of 7`;
+  $("#recMode").textContent = state.mode === "local" ? "Pass-and-Play" : "Online Room";
+  $("#recRoomCode").textContent = state.mode === "local" ? "On-device only" : `Code: ${state.roomCode}`;
+  $("#recLocation").textContent = state.locationLabel;
+
+  const activeFilterNames = [];
+  if (state.filters.budget) activeFilterNames.push("Budget");
+  if (state.filters.ac) activeFilterNames.push("AC");
+  if (state.filters.walking) activeFilterNames.push("Walking distance");
+  $("#recFilters").textContent = activeFilterNames.length ? activeFilterNames.join(", ") : "None";
+
+  $("#recCandidateCount").textContent = `${state.selectedCandidateIds.size} options`;
+  $("#recProgressCount").textContent = `${state.ballots.length} of ${state.groupSize}`;
+
+  $$("[data-step-ind]").forEach(tab => {
+    const s = +tab.dataset.stepInd;
+    tab.classList.toggle("active", s === state.step);
+    tab.classList.toggle("done", s < state.step);
+  });
+}
+
+function goToStep(stepNum, fromHistory=false) {
+  state.step=stepNum;
+  const pageNames={1:"home",2:"diet",3:"suggestions",4:"waiting-dishes",5:"shortlist",6:"waiting-votes",7:"winner"};
+  if(!fromHistory && location.hash!=="#"+pageNames[stepNum]) history.pushState({screen:stepNum},"","#"+pageNames[stepNum]);
+  const visible=new Set(stepNum===1?["step1View"]:stepNum===2?["step2View"]:stepNum===3?["step2ChoicesView"]:stepNum===4?["step3View"]:stepNum===5?["step4View"]:stepNum===6?["step5View"]:["step6View"]);
+  ["step1View","step2View","step2ChoicesView","step3View","step4View","step5View","step6View"].forEach(id=>{const el=$("#"+id);el.classList.toggle("hidden",!visible.has(id));if(visible.has(id)){el.classList.remove("screen-enter");void el.offsetWidth;el.classList.add("screen-enter");}});
+  $("#findPlaceView")?.classList.add("hidden");
+  syncOrderTray();
+  const stage=$("#workspaceStage"); if(stage&&window.innerWidth<=960) window.scrollTo({top:Math.max(0,stage.offsetTop-12),behavior:"smooth"});
+}
+
+/* =========================================================
+   STEP 1: START
+   ========================================================= */
+function setMode(mode) {
+  state.mode = mode;
+  $("#selectModeLocal").classList.toggle("selected", mode === "local");
+  $("#selectModeLocal").setAttribute("aria-pressed", mode === "local");
+  $("#selectModeOnline").classList.toggle("selected", mode === "online");
+  $("#selectModeOnline").setAttribute("aria-pressed", mode === "online");
+  $("#onlinePrivacyDisclosure").classList.toggle("hidden", mode !== "online");
+  syncOrderTray();
+}
+
+$("#selectModeLocal").onclick = () => setMode("local");
+$("#selectModeOnline").onclick = () => setMode("online");
+
+$("#minusPeopleBtn").onclick = () => {
+  const cur = parseInt($("#groupSizeInput").value, 10) || 4;
+  state.groupSize = Math.max(2, cur - 1);
+  $("#groupSizeInput").value = state.groupSize;
+  renderHomeInvite();
+  syncOrderTray();
+};
+
+$("#plusPeopleBtn").onclick = () => {
+  const cur = parseInt($("#groupSizeInput").value, 10) || 4;
+  state.groupSize = Math.min(12, cur + 1);
+  $("#groupSizeInput").value = state.groupSize;
+  renderHomeInvite();
+  syncOrderTray();
+};
+
+$("#groupSizeInput").addEventListener("input", () => {
+  const val = parseInt($("#groupSizeInput").value, 10);
+  if (!Number.isNaN(val)) {
+    state.groupSize = Math.max(2, Math.min(12, val));
+    renderHomeInvite();
+    syncOrderTray();
+  }
+});
+
+$("#joinRoomBtn").onclick = () => {
+  const code = $("#joinRoomCodeInput").value.trim().toUpperCase();
+  if (!code || code.length < 4) {
+    $("#step1Error").textContent = "Enter a valid short room join code (e.g. VETO24).";
+    $("#step1Error").classList.remove("hidden");
+    return;
+  }
+  $("#step1Error").classList.add("hidden");
+  setMode("online");
+  state.roomCode = code;
+  state.groupSize = 4;
+  $("#groupSizeInput").value = 4;
+  state.ballots = [];
+  state.selectedCandidateIds = new Set();
+  state.dietProfiles = [];
+  state.currentDietIndex = 0;
+  state.currentSuggestionIndex = 0;
+  state.suggestionsSubmitted = 0;
+  state.roomCode = code;
+  renderHomeInvite();
+  renderDietScreen();
+  goToStep(2);
+};
+
+$("#startDecisionBtn").onclick = () => {
+  $("#step1Error").classList.add("hidden");
+  $("#step2ChoicesView").classList.add("hidden");
+  const val = parseInt($("#groupSizeInput").value, 10) || 4;
+  state.groupSize = Math.max(2, Math.min(12, val));
+  $("#groupSizeInput").value = state.groupSize;
+  state.ballots = [];
+  state.selectedCandidateIds = new Set();
+  state.dietProfiles = [];
+  state.currentDietIndex = 0;
+  state.currentSuggestionIndex = 0;
+  state.suggestionsSubmitted = 0;
+  state.currentTurnIndex = 0;
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  state.tieAccepted = false;
+  state.roomStatus = "open";
+  state.roomCode = state.roomCode || generateRoomCode();
+  renderHomeInvite();
+  renderDietScreen();
+  goToStep(2);
+};
+
+/* SCREEN 2: DIETARY PROFILE, PRIVATE PER PERSON */
+function renderDietScreen(){
+  $("#dietParticipantNumber").textContent=`${state.currentDietIndex+1} of ${state.groupSize}`;
+  $$("#dietChoiceGrid input").forEach(input=>input.checked=false);
+  $("#dietNoteInput").value="";
+}
+function saveDietProfile(skip=false){
+  const selected=skip?[]:$$("#dietChoiceGrid input:checked").map(input=>input.value);
+  const note=skip?"":$("#dietNoteInput").value.trim();
+  state.dietProfiles[state.currentDietIndex]={tags:selected,note};
+  state.currentDietIndex++;
+  state.currentSuggestionIndex=0;
+  renderStep3Candidates();
+  goToStep(3);
+}
+$("#dietContinueBtn").onclick=()=>saveDietProfile(false);
+$("#dietSkipBtn").onclick=()=>saveDietProfile(true);
+
+/* =========================================================
+   STEP 3: CHOICES (PILOT DATASET, KNOWN/UNKNOWN TAGS, ADD/REMOVE)
+   ========================================================= */
+function renderStep3Candidates() {
+  const all = getAllCandidatesWithDistance();
+  const q = state.searchQuery.trim().toLocaleLowerCase("vi");
+  const visible = all.filter(v => (matchesActiveFilters(v) || v.isCustom) && (!q || `${v.name} ${v.dishTags.join(" ")} ${(v.dietTags || []).join(" ")}`.toLocaleLowerCase("vi").includes(q)));
+
+  $("#emptyListNotice").classList.toggle("hidden", visible.length > 0);
+  $("#step3Error").classList.add("hidden");
+
+  $("#candidateListGrid").innerHTML = visible
+    .map(v => {
+      const picked = state.selectedCandidateIds.has(v.id);
+      const distText = v.distKm !== null ? `${v.distKm.toFixed(2)} km` : "Distance unknown";
+      const budgetStatus = v.amenities.budget === "known" ? "Budget: Known" : "Budget: Unknown";
+      const acStatus = v.amenities.ac === "known" ? "AC: Known" : "AC: Unknown";
+      const walkStatus = v.amenities.walking === "known" ? "Walking: Known" : "Walking: Unknown";
+
+      return `
+        <button type="button" class="food-bento-card ${picked ? "picked" : ""}" data-toggle-cand="${v.id}" aria-pressed="${picked}">
+          <div>
+            <div class="food-card-top">
+              <span class="dist-badge">${esc(distText)}</span>
+              <span class="food-status-pill">${picked ? "In shortlist" : "Removed"}</span>
+            </div>
+            <h4>${esc(v.name)}</h4>
+            <img class="food-photo" src="${esc(v.image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(v.name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85'">
+            <div class="diet-note">Diet &amp; group fit: ${esc(formatDietFit(v))}</div>
+            <div class="food-hp">❤️ HP <span>${Math.max(0, 100 - state.ballots.reduce((n,b)=>n+(b.vetoedIds.includes(v.id)?1:0),0)*18)}%</span><span class="hp-track"><span class="hp-fill" style="display:block;width:${Math.max(0, 100 - state.ballots.reduce((n,b)=>n+(b.vetoedIds.includes(v.id)?1:0),0)*18)}%"></span></span></div>
+            <div class="tag-strip">
+              ${v.dishTags.map(t => `<span class="tag-item">${esc(t)}</span>`).join("")}
+              <span class="tag-item ${v.amenities.budget === "unknown" ? "unknown" : ""}">${budgetStatus}</span>
+              <span class="tag-item ${v.amenities.ac === "unknown" ? "unknown" : ""}">${acStatus}</span>
+              <span class="tag-item ${v.amenities.walking === "unknown" ? "unknown" : ""}">${walkStatus}</span>
+            </div>
+          </div>
+          <div class="food-meta-line">${esc(v.sourceDate)}</div>
+        </button>
+      `;
+    })
+    .join("");
+
+  $$("[data-toggle-cand]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.toggleCand;
+      if (state.selectedCandidateIds.has(id)) {
+        state.selectedCandidateIds.delete(id);
+      } else {
+        state.selectedCandidateIds.add(id);
+      }
+      renderStep3Candidates();
+    };
+  });
+
+  const count = state.selectedCandidateIds.size;
+  $("#step3CountBadge").textContent = `${count} món đã chọn`;
+  $("#suggestionParticipantNumber").textContent = "Món bạn muốn ăn";
+  $("#confirmCandidatesBtn").textContent = `Xong · đi tiếp →`;
+  $("#dietProfilesSummary").textContent = "Sở thích ăn uống đã lưu";
+  syncOrderTray();
+}
+
+let searchUsageTimer;
+$("#dishSearchInput").addEventListener("input", () => {
+  state.searchQuery = $("#dishSearchInput").value;
+  renderStep3Candidates(); // local filter runs without an API call or token cost
+  clearTimeout(searchUsageTimer);
+  $("#searchTokenMeter").textContent = "Local search · no API tokens used";
+  if (!state.searchQuery.trim()) return;
+  searchUsageTimer = setTimeout(() => {
+    const estimated = Math.ceil((22 + state.searchQuery.length * 0.28) / 4);
+    state.searchTokensUsed += estimated;
+    $("#searchTokenMeter").textContent = `Demo estimate: +${estimated} tokens · session ~${state.searchTokensUsed} · local search itself is free`;
+  }, 500);
+});
+
+$("#unlockDiscoveryBtn").onclick = () => { $("#plusPlanPreview").classList.toggle("hidden"); };
+$("#tryPlusPreviewBtn").onclick = () => {
+  $("#searchUnlockStatus").textContent = "Plus demo active · no charge";
+  $("#searchTokenMeter").textContent = `Demo prompt estimate: ${state.searchTokensUsed} tokens · live API billing is not connected`;
+};
+
+$("#addCandidateBtn").onclick = () => {
+  const name = $("#manualCandidateInput").value.trim();
+  if (!name) {
+    $("#manualCandidateInput").focus();
+    return;
+  }
+  const id = "custom_" + Date.now();
+  const restaurant = $("#manualRestaurantInput").value.trim();
+  const imageFile = $("#manualImageInput").files && $("#manualImageInput").files[0];
+  const image = imageFile ? URL.createObjectURL(imageFile) : "";
+  state.customCandidates.push({
+    id,
+    name: restaurant ? `${name} · ${restaurant}` : name,
+    image: image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85",
+    dietTags: ["Diet details not verified"],
+    lat: null,
+    lng: null,
+    isCustom: true,
+    sourceDate: "Group-added option · Amenities unknown",
+    dishTags: ["Group suggestion"],
+    amenities: { budget: "unknown", ac: "unknown", walking: "unknown" },
+    mapQuery: name
+  });
+  state.selectedCandidateIds.add(id);
+  $("#dishRevealImage").src = image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85";
+  $("#dishRevealName").textContent = restaurant ? `${name} · ${restaurant}` : name;
+  $("#dishRevealToast").classList.remove("hidden");
+  setTimeout(() => $("#dishRevealToast").classList.add("hidden"), 3200);
+  $("#manualCandidateInput").value = "";
+  $("#manualRestaurantInput").value = "";
+  $("#manualImageInput").value = "";
+  renderStep3Candidates();
+};
+
+$("#manualCandidateInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("#addCandidateBtn").click();
+});
+
+$("#backToStep2Btn").onclick = () => goToStep(2);
+
+function renderGroupSetup(){
+  const selected=getAllCandidatesWithDistance().filter(v=>state.selectedCandidateIds.has(v.id));
+  $("#shortlistCountBadge").textContent=`${selected.length} món`;
+  $("#contributionCountText").textContent=`${state.suggestionsSubmitted} / ${state.groupSize} người đã thêm món`;
+  $("#contributionProgress").style.width=`${Math.round(state.suggestionsSubmitted/Math.max(1,state.groupSize)*100)}%`;
+  $("#groupReviewList").innerHTML=selected.map(v=>`<div class="final-shortlist-row"><img src="${esc(v.image||"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(v.name)}"><div><strong>${esc(v.name)}</strong><small>${esc(v.dishTags.join(" · "))}</small></div><button type="button" class="remove-dish-btn" data-remove-dish="${v.id}" aria-label="Remove ${esc(v.name)}">×</button></div>`).join("");
+  $$("[data-remove-dish]").forEach(btn=>btn.onclick=()=>{state.selectedCandidateIds.delete(btn.dataset.removeDish);renderGroupSetup();});
+}
+$("#reviewSharedShortlistBtn").onclick=()=>{renderStep4Turn();goToStep(5);};
+$("#beginVetoRoundBtn").onclick=()=>{
+  if(state.selectedCandidateIds.size<1){$("#groupSetupError").textContent="Keep at least one dish before voting.";$("#groupSetupError").classList.remove("hidden");return;}
+  $("#groupSetupError").classList.add("hidden");state.ballots=[];state.currentTurnIndex=0;state.currentDraftVetoes=new Set();state.privateScreen=state.mode==="online"?"room":"ballot";
+  if(state.mode==="online"){renderStep5RoomStatus();goToStep(5);}else{renderStep4Turn();goToStep(5);}
+};
+
+let suggestionRoomTimer;
+$("#confirmCandidatesBtn").onclick=()=>{
+  if(state.selectedCandidateIds.size===0){$("#step3Error").textContent="Chọn hoặc tự thêm ít nhất một món nhé.";$("#step3Error").classList.remove("hidden");return;}
+  $("#step3Error").classList.add("hidden");
+  state.suggestionsSubmitted=1;renderGroupSetup();goToStep(4);
+  clearInterval(suggestionRoomTimer);let count=1;
+  suggestionRoomTimer=setInterval(()=>{
+    count=Math.min(state.groupSize,count+1);state.suggestionsSubmitted=count;renderGroupSetup();
+    if(count>=state.groupSize){
+      clearInterval(suggestionRoomTimer);
+      const extra=PILOT_VENUES.map(v=>v.id).filter(id=>!state.selectedCandidateIds.has(id));
+      extra.slice(0,Math.max(0,3-state.selectedCandidateIds.size)).forEach(id=>state.selectedCandidateIds.add(id));
+      renderStep4Turn();setTimeout(()=>goToStep(5),500);
+    }
+  },650);
+};
+
+$("#setupGroupSizeInput")?.addEventListener("input", () => {
+  const val = parseInt($("#setupGroupSizeInput").value, 10);
+  if (!Number.isNaN(val)) state.groupSize = Math.max(2,Math.min(12,val));
+});
+
+$("#beginVetoRoundBtn").onclick = () => {
+  state.groupSize = Math.max(2,Math.min(12,parseInt($("#setupGroupSizeInput").value,10)||4));
+  $("#groupSizeInput").value = state.groupSize;
+  $("#step2PeopleBadge").textContent = `People: ${state.groupSize}`;
+  state.ballots = [];
+  state.currentTurnIndex = 0;
+  state.currentDraftVetoes = new Set();
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  state.tieAccepted = false;
+  state.privateScreen = state.mode === "online" ? "room" : "ballot";
+  if (state.mode === "online") { if (!state.roomCode) state.roomCode = generateRoomCode(); renderStep5RoomStatus(); goToStep(4); }
+  else { renderStep4Turn(); goToStep(4); }
+};
+
+$("#beginVetoRoundBtn").onclick = () => {
+  state.ballots = [];
+  state.currentTurnIndex = 0;
+  state.currentDraftVetoes = new Set();
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  state.tieAccepted = false;
+  state.privateScreen = "ballot";
+  renderStep4Turn();
+  goToStep(5);
+};
+
+/* =========================================================
+   STEP 4: PRIVATE TURN (KEEP / I WOULD RATHER AVOID THIS / REVIEW)
+   ========================================================= */
+function getActiveBallotCandidates() {
+  const all = getAllCandidatesWithDistance();
+  const poolIds = state.finalistRoundActive && state.finalistIds ? state.finalistIds : state.selectedCandidateIds;
+  return all.filter(v => poolIds.has(v.id));
+}
+
+function renderStep4Turn() {
+  const candidates = getActiveBallotCandidates();
+  const personNum = state.mode === "local" ? state.currentTurnIndex + 1 : state.ballots.length + 1;
+  const roundLabel = state.finalistRoundActive ? " · Private Finalist Round" : "";
+
+  $("#turnKicker").textContent = "Step 5 · Keep or Splash";
+  $("#turnTitle").textContent = "Món nào bạn muốn ăn?";
+  $("#turnBannerProgress").textContent = "Danh sách món chung";
+  $("#turnAvoidBadge").textContent = `${state.currentDraftVetoes.size} splash`;
+  $("#ballotReviewBox").classList.add("hidden");
+
+  $("#ballotCardsWrap").innerHTML = candidates
+    .map(v => {
+      const avoided = state.currentDraftVetoes.has(v.id);
+      return `
+        <div class="veto-card ${avoided ? "avoid" : ""}">
+          <div>
+            <img class="food-photo" src="${esc(v.image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(v.name)}" loading="lazy"><h4 style="font-family:var(--font-display);font-size:17px;margin:0 0 4px;">${esc(v.name)}</h4>
+            <div style="font-size:12.5px;color:var(--ink-muted);">${esc(v.dishTags.join(" · "))}</div><div class="diet-note">Diet &amp; group fit: ${esc(formatDietFit(v))}</div>
+          </div>
+          <div class="veto-toggle-row">
+            <button type="button" class="choice-btn ${!avoided ? "keep-active" : ""}" data-keep-id="${v.id}">Keep</button>
+            <button type="button" class="choice-btn ${avoided ? "avoid-active" : ""}" data-avoid-id="${v.id}">Splash</button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  $$("[data-keep-id]").forEach(btn => {
+    btn.onclick = () => {
+      state.currentDraftVetoes.delete(btn.dataset.keepId);
+      renderStep4Turn();
+    };
+  });
+
+  $$("[data-avoid-id]").forEach(btn => {
+    btn.onclick = () => {
+      state.currentDraftVetoes.add(btn.dataset.avoidId);
+      renderStep4Turn();
+    };
+  });
+}
+
+$("#reviewBallotBtn").onclick = () => {
+  const candidates = getActiveBallotCandidates();
+  const avoidedNames = candidates.filter(v => state.currentDraftVetoes.has(v.id)).map(v => v.name);
+  $("#ballotReviewBox").innerHTML = avoidedNames.length
+    ? `<strong>Private ballot review:</strong> Marked to avoid (${avoidedNames.length}): ${esc(avoidedNames.join(", "))}. All other options kept.`
+    : `<strong>Private ballot review:</strong> 0 options marked to avoid. All ${candidates.length} options kept.`;
+  $("#ballotReviewBox").classList.remove("hidden");
+};
+
+let roomVoteDemoTimer;
+$("#submitPrivateBallotBtn").onclick = () => {
+  state.ballots.push({token:generateParticipantToken(),vetoedIds:[...state.currentDraftVetoes]});
+  state.currentDraftVetoes=new Set();
+  goToStep(6);
+  renderStep5RoomStatus();
+  clearInterval(roomVoteDemoTimer);
+  let count=state.ballots.length;
+  roomVoteDemoTimer=setInterval(()=>{
+    if(count<state.groupSize){
+      const candidates=getActiveBallotCandidates();
+      const vetoedIds=candidates.filter(()=>Math.random()<0.22).map(v=>v.id);
+      state.ballots.push({token:generateParticipantToken(),vetoedIds});
+      count++;
+      renderStep5RoomStatus();
+    }
+    if(count>=state.groupSize){
+      clearInterval(roomVoteDemoTimer);
+      renderStep6Results();
+      goToStep(7);
+    }
+  },700);
+};
+
+/* =========================================================
+   STEP 5: HAND-OFF (PASS-AND-PLAY) & ROOM STATUS (ONLINE ROOM)
+   ========================================================= */
+function renderStep5PassHandoff() {
+  state.privateScreen = "handoff";
+  const nextPerson = state.currentTurnIndex + 1;
+  $("#step5Title").textContent = "Hide previous turn";
+  $("#step5Sub").textContent = "Neutral privacy cover active.";
+  $("#step5Badge").textContent = `${state.ballots.length} of ${state.groupSize} submitted`;
+
+  $("#passHandoffPanel").classList.remove("hidden");
+  $("#onlineRoomPanel").classList.add("hidden");
+  $("#incompleteRoomNotice").classList.add("hidden");
+  $("#handoffHeading").textContent = `Pass to Person ${nextPerson} of ${state.groupSize}`;
+}
+
+function renderLiveRoomBoard() {
+  const candidates = getActiveBallotCandidates();
+  const ranked = candidates.map(v => ({ ...v, declines: state.ballots.reduce((n,b)=>n+(b.vetoedIds.includes(v.id)?1:0),0) }))
+    .sort((a,b)=>b.declines-a.declines).slice(0,5);
+  const top = ranked[0];
+  $("#liveRoomBoard").innerHTML = `<p style="margin:0 0 7px;font-size:12px;font-weight:800;color:var(--red);">${top && top.declines ? `🔥 ${esc(top.name)} đang bị từ chối nhiều nhất (${top.declines})` : "Chưa có lượt từ chối · danh sách đang ổn định"}</p>` + ranked.map(v => {
+    const hp = Math.max(0,100-v.declines*18);
+    return `<div class="live-food-row"><strong>${esc(v.name)}</strong><small>${v.declines} từ chối · ${hp}% HP</small><span class="hp-track" style="grid-column:1/-1"><span class="hp-fill" style="display:block;width:${hp}%"></span></span></div>`;
+  }).join("");
+}
+
+function renderStep5RoomStatus() {
+  $("#step5Title").textContent = "Room activity · Private Turn";
+  $("#step5Sub").textContent = "Anonymous group pulse updates as the demo receives votes. Individual choices remain hidden.";
+  $("#step5Badge").textContent = "Ballots hidden";
+  $("#voteWaitCount").textContent = state.ballots.length + " / " + state.groupSize + " người đã gửi lựa chọn";
+  $("#voteWaitProgress").style.width = Math.round(state.ballots.length / Math.max(1,state.groupSize) * 100) + "%";
+
+  $("#passHandoffPanel").classList.add("hidden");
+  $("#incompleteRoomNotice").classList.add("hidden");
+  $("#onlineRoomPanel").classList.remove("hidden");
+
+  $("#onlineCodeDisplay").textContent = state.roomCode;
+  renderLiveRoomBoard();
+  $("#onlineCountDisplay").textContent = `${state.ballots.length} of ${state.groupSize} submitted`;
+
+  const slots = [];
+  for (let i = 0; i < state.groupSize; i++) {
+    const done = i < state.ballots.length;
+    slots.push(`<span class="slot-pill ${done ? "submitted" : ""}">Participant ${i + 1}: ${done ? "Submitted" : "Waiting"}</span>`);
+  }
+  $("#onlineSlotsWrap").innerHTML = slots.join("");
+}
+
+$("#nextPersonTurnBtn").onclick = () => {
+  state.privateScreen = "ballot";
+  renderStep4Turn();
+  goToStep(5);
+};
+
+$("#switchToOnlineBtn").onclick = () => {
+  setMode("online");
+  if (!state.roomCode) state.roomCode = generateRoomCode();
+  state.privateScreen = "room";
+  renderStep5RoomStatus();
+  goToStep(5);
+};
+
+$("#openMyOnlineBallotBtn").onclick = () => {
+  if (state.ballots.length >= state.groupSize) return;
+  state.currentDraftVetoes = new Set();
+  state.privateScreen = "ballot";
+  renderStep4Turn();
+  goToStep(5);
+};
+
+$("#simulateNextMemberBtn").onclick = () => {
+  if (state.ballots.length >= state.groupSize) return;
+  const candidates = getActiveBallotCandidates();
+  // Simulate a private ballot. Only anonymous totals/HP are shown to the room.
+  const simulatedVetoes = candidates.filter(() => Math.random() < 0.22).map(v => v.id);
+  state.ballots.push({
+    token: generateParticipantToken(),
+    vetoedIds: simulatedVetoes
+  });
+
+  if (state.ballots.length >= state.groupSize) {
+    renderStep6Results();
+    goToStep(6);
+  } else {
+    renderStep5RoomStatus();
+    syncOrderTray();
+  }
+};
+
+$("#cancelStalledRoomBtn").onclick = () => {
+  state.roomStatus = "incomplete";
+  $("#passHandoffPanel").classList.add("hidden");
+  $("#onlineRoomPanel").classList.add("hidden");
+  $("#incompleteRoomNotice").classList.remove("hidden");
+  $("#step5Title").textContent = "Room closed · Incomplete";
+  $("#step5Badge").textContent = "Incomplete";
+};
+
+$("#restartAfterIncompleteBtn").onclick = () => { state.ballots=[]; state.privateScreen="ballot"; state.roomStatus="open"; goToStep(1); };
+
+/* =========================================================
+   STEP 6: RESULT (LEAST VETOED, TIE STATE, NO CLEAR FIT, MAP LINK)
+   ========================================================= */
+function renderStep6Results() {
+  const candidates = getActiveBallotCandidates();
+  const ranked = candidates
+    .map(v => {
+      const liveStat = state.mode === "online" && Array.isArray(state.remoteStats)
+        ? state.remoteStats.find(item => String(item.id) === String(v.id))
+        : null;
+      const vetoCount = liveStat
+        ? Number(liveStat.veto_count || 0)
+        : state.ballots.reduce((sum, b) => sum + (b.vetoedIds.includes(v.id) ? 1 : 0), 0);
+      const hp = liveStat ? Number(liveStat.hp ?? Math.max(0, 100 - vetoCount * 18)) : Math.max(0, 100 - vetoCount * 18);
+      return { ...v, vetoCount, hp };
+    })
+    .sort((a, b) => {
+      if (a.vetoCount !== b.vetoCount) return a.vetoCount - b.vetoCount;
+      if (a.distKm !== null && b.distKm !== null) return a.distKm - b.distKm;
+      return 0;
+    });
+
+  const minVetoes = ranked[0].vetoCount;
+  const finalists = ranked.filter(r => r.vetoCount === minVetoes);
+  const isTie = finalists.length > 1 && !state.tieAccepted;
+  const allVetoed = minVetoes > 0;
+
+  $("#resultCompletionBadge").textContent = `${state.ballots.length} of ${state.groupSize} complete`;
+  $("#resultKicker").textContent = "Step 7 · Winner";
+  $("#resultHeading").textContent = "Món is da winner!";
+  $("#resultSub").textContent = "The group’s least-vetoed pick. Final ranking appears after all private turns.";
+
+  $("#tieControlPanel").classList.toggle("hidden", !isTie);
+  $("#noClearFitPanel").classList.toggle("hidden", !allVetoed);
+
+  const top = ranked[0];
+  state.winningCandidateId = top.id;
+  $("#resultSummaryCard").innerHTML = `
+    <div class="winner-podium">
+      <div>
+        <span class="podium-tag">Winner · ${top.vetoCount} vetoes</span>
+        <img class="winner-food-photo" src="${esc(top.image||"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(top.name)}">
+        <h3>${esc(top.name)}</h3>
+        <div style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">${esc(top.dishTags.join(" · "))}</div>
+      </div>
+      <div class="veto-tally">
+        <b>${top.vetoCount}</b>
+        ${top.vetoCount === 1 ? "veto" : "vetoes"}
+      </div>
+    </div>
+  `;
+
+  $("#openMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(top.mapQuery||top.name)}`;
+  $("#winnerPlaceDetails").innerHTML = `<strong>Address</strong><span>${esc(top.mapQuery||top.name)}</span><strong>Approx. distance</strong><span>${top.distKm!==null?`${top.distKm.toFixed(1)} km`:"Not available"}</span>`;
+  $("#resultRankingList").innerHTML = ranked.slice(0,3)
+    .map((item, idx) => {
+      const isTop = idx===0;
+      const hp=Math.max(0,100-item.vetoCount*18);
+      return `
+        <div class="rank-row ${isTop ? "top-pick" : ""}">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="rank-pill">#${idx + 1}</span><img class="rank-food-thumb" src="${esc(item.image||"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="">
+            <div>
+              <strong style="font-family:var(--font-display);font-size:17px;display:block;">${esc(item.name)}</strong>
+              <span style="font-size:12.5px;color:var(--ink-muted);">${esc(item.dishTags.join(" · "))}</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            
+            <div class="veto-tally">
+              <b>${hp}%</b>
+              HP
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  syncOrderTray();
+}
+
+function renderFindPlace() {
+  const chosen = getAllCandidatesWithDistance().find(v => v.id === state.winningCandidateId) || getActiveBallotCandidates()[0];
+  if (!chosen) return;
+  $("#selectedPlaceCard").innerHTML = `<img class="food-photo" style="max-width:360px" src="${esc(chosen.image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85")}" alt="${esc(chosen.name)}"><div><span class="podium-tag">Group pick</span><h3>${esc(chosen.name)}</h3><p>${esc(chosen.dishTags.join(" · "))}</p></div>`;
+  const known = chosen.amenities || {};
+  const facts = [["Distance",chosen.distKm !== null ? `About ${chosen.distKm.toFixed(1)} km` : "Not available"],["Budget",known.budget === "known" ? "Marked budget-friendly" : "Not confirmed"],["Indoor seating",known.ac === "known" ? "Air conditioning listed" : "Not confirmed"],["Walkability",known.walking === "known" ? "Marked walkable" : "Not confirmed"]];
+  $("#selectedPlaceDetails").innerHTML = facts.map(([label,value])=>`<div class="sub-bento-field"><span class="guide-kicker">${label}</span><strong>${esc(value)}</strong></div>`).join("");
+  $("#openMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chosen.mapQuery || chosen.name)}`;
+}
+
+$("#backToResultsBtn").onclick = () => goToStep(5);
+
+$("#acceptTieBtn").onclick = () => {
+  state.tieAccepted = true;
+  renderStep6Results();
+};
+
+$("#runFinalistRoundBtn").onclick = () => {
+  const candidates = getActiveBallotCandidates();
+  const counts = candidates.map(v => ({
+    id: v.id,
+    vetoCount: state.ballots.reduce((sum, b) => sum + (b.vetoedIds.includes(v.id) ? 1 : 0), 0)
+  }));
+  const min = Math.min(...counts.map(c => c.vetoCount));
+  state.finalistIds = new Set(counts.filter(c => c.vetoCount === min).map(c => c.id));
+  state.finalistRoundActive = true;
+  state.tieAccepted = false;
+  state.ballots = [];
+  state.currentTurnIndex = 0;
+  state.currentDraftVetoes = new Set();
+
+  if (state.mode === "online") {
+    state.privateScreen = "room";
+    renderStep5RoomStatus();
+    goToStep(5);
+  } else {
+    state.privateScreen = "ballot";
+    renderStep4Turn();
+    goToStep(5);
+  }
+};
+
+$("#reviseConstraintsBtn").onclick = () => {
+  state.ballots = [];
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  goToStep(2);
+};
+
+$("#tryAgainBtn").onclick = () => {
+  state.ballots = [];
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  state.tieAccepted = false;
+  state.winningCandidateId = null;
+  state.privateScreen = "ballot";
+  $("#step2ChoicesView").classList.add("hidden");
+  goToStep(1);
+};
+
+/* =========================================================
+   SPECIFICATION, DATA MODEL & THEME GUIDE MODAL
+   ========================================================= */
+const THEMES = {
+  mango: {
+    meta: "#E6F2C8",
+    bowlFill: "#E63422",
+    bowlFoot: "#FFD23F",
+    swatches: [
+      { name: "Chili Red", hex: "#E63422", text: "#FFFFFF", tag: "Primary" },
+      { name: "Warm Orange", hex: "#FF7A1A", text: "#221814", tag: "Accent" },
+      { name: "Egg-Yolk Yellow", hex: "#FFD23F", text: "#221814", tag: "Highlight" },
+      { name: "Cream Surface", hex: "#FAF5EB", text: "#221814", tag: "Card" },
+      { name: "Young Leaf Green", hex: "#E6F2C8", text: "#221814", tag: "Backdrop" },
+      { name: "Espresso Ink", hex: "#221814", text: "#FFFFFF", tag: "Border" }
+    ]
+  },
+  pitaya: {
+    meta: "#E8F3CA",
+    bowlFill: "#E82555",
+    bowlFoot: "#FFE047",
+    swatches: [
+      { name: "Pitaya Red", hex: "#E82555", text: "#FFFFFF", tag: "Primary" },
+      { name: "Citrus Orange", hex: "#FF643B", text: "#221814", tag: "Accent" },
+      { name: "Yuzu Yellow", hex: "#FFE047", text: "#221814", tag: "Highlight" },
+      { name: "Warm Wheat", hex: "#FDF6EC", text: "#221814", tag: "Card" },
+      { name: "Young Leaf Mist", hex: "#E8F3CA", text: "#221814", tag: "Backdrop" },
+      { name: "Espresso Ink", hex: "#221814", text: "#FFFFFF", tag: "Border" }
+    ]
+  },
+  matcha: {
+    meta: "#E4F1C3",
+    bowlFill: "#D92B3A",
+    bowlFoot: "#FFD23F",    swatches: [
+      { name: "Berry Red", hex: "#D92B3A", text: "#FFFFFF", tag: "Primary" },
+      { name: "Apricot Orange", hex: "#F26E38", text: "#221814", tag: "Accent" },
+      { name: "Brioche Gold", hex: "#FFD23F", text: "#221814", tag: "Highlight" },
+      { name: "Toasted Wheat", hex: "#FAF6EC", text: "#221814", tag: "Card" },
+      { name: "Young Leaf Tint", hex: "#E4F1C3", text: "#221814", tag: "Backdrop" },
+      { name: "Espresso Ink", hex: "#221814", text: "#FFFFFF", tag: "Border" }
+    ]
+  }
+};
+
+function applyTheme(key) {
+  const cfg = THEMES[key];
+  if (!cfg) return;
+  document.body.setAttribute("data-theme", key);
+  $('meta[name="theme-color"]').setAttribute("content", cfg.meta);
+  $("#svgBowlBody").setAttribute("fill", cfg.bowlFill);
+  $("#svgBowlFoot").setAttribute("fill", cfg.bowlFoot);
+
+  $$(".modal-apply-btn").forEach(btn => {
+    const active = btn.dataset.setTheme === key;
+    btn.className = active ? "btn btn-secondary modal-apply-btn" : "btn btn-ghost modal-apply-btn";
+    btn.textContent = active ? "Active Theme" : "Apply Theme";
+  });
+
+  $("#modalSwatchGrid").innerHTML = cfg.swatches
+    .map(
+      s => `
+      <div class="swatch-tile">
+        <div class="swatch-top" style="background:${s.hex};color:${s.text};">${s.tag}</div>
+        <div class="swatch-body">
+          <strong>${s.name}</strong>
+          <code>${s.hex}</code>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+$$("[data-set-theme]").forEach(btn => {
+  btn.onclick = () => applyTheme(btn.dataset.setTheme);
+});
+
+const specModal = $("#specModal");
+
+function openModal() {
+  specModal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  $("#closeSpecModal").focus();
+}
+
+function closeModal() {
+  specModal.classList.add("hidden");
+  document.body.style.overflow = "";
+  $("#openSpecModal").focus();
+}
+
+$("#openSpecModal").onclick = openModal;
+$("#footerGuide").onclick = openModal;
+$("#closeSpecModal").onclick = closeModal;
+
+specModal.addEventListener("click", e => {
+  if (e.target === specModal) closeModal();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !specModal.classList.contains("hidden")) closeModal();
+});
+
+$$(".modal-tab").forEach(tab => {
+  tab.onclick = () => {
+    $$(".modal-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const target = tab.dataset.tab;
+    $$("[data-section]").forEach(sec => {
+      sec.classList.toggle("hidden", target !== "all" && sec.dataset.section !== target);
+    });
+  };
+});
+
+$("#brandHome").onclick = e => { e.preventDefault(); showLanding(); };
+
+
+function renderHomeInvite(){
+  const count=state.groupSize||4;const labels=["whale","cá mập","cá lau kính","bạn 4","bạn 5","bạn 6","bạn 7","bạn 8","bạn 9","bạn 10","bạn 11","bạn 12"];
+  $("#homeParticipantCount").textContent=`Đã có ${count} người tham gia`;
+  $("#homeRoomCodeBadge").textContent=`Room · ${state.roomCode}`;
+  $("#homeParticipantChips").innerHTML=labels.slice(0,count).map((name,i)=>`<span class="participant-chip">${i===0?"●":"○"} ${name}</span>`).join("");
+  const inviteUrl=location.protocol==="file:"?`ROOM CODE: ${state.roomCode}`:`${location.origin}${location.pathname}?room=${state.roomCode}`;
+  $("#inviteLinkInput").value=inviteUrl;
+  // QR rendering is handled locally by the QRCode.js room sync module below.
+}
+$("#copyInviteLinkBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#inviteLinkInput").value);$("#inviteCopyStatus").textContent="Copied!";}catch(e){$("#inviteLinkInput").select();document.execCommand("copy");$("#inviteCopyStatus").textContent="Copied!";}};
+
+function showLanding(fromHistory=false){
+  if(!fromHistory && location.hash!=="#home") history.pushState({screen:"home"},"","#home");
+  renderHomeInvite();goToStep(1,true);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("popstate",()=>{
+  if(location.hash==="#home" || location.hash==="#start" || !location.hash){showLanding(true);return;}
+  const route={"#diet":2,"#suggestions":3,"#waiting-dishes":4,"#shortlist":5,"#waiting-votes":6,"#winner":7};
+  if(route[location.hash]) goToStep(route[location.hash],true); else showLanding(true);
+});
+
+/* =========================================================
+   LIVE ONLINE ROOMS — SUPABASE REALTIME
+   Configure ROOM_BACKEND below and run supabase-setup.sql.
+   ========================================================= */
+const ROOM_BACKEND = {
+  url: "https://YOUR_PROJECT_ID.supabase.co",
+  anonKey: "YOUR_SUPABASE_ANON_KEY"
+};
+const roomDbConfigured = Boolean(
+  window.supabase && ROOM_BACKEND.url.startsWith("https://") &&
+  !ROOM_BACKEND.url.includes("YOUR_PROJECT_ID") &&
+  ROOM_BACKEND.anonKey && !ROOM_BACKEND.anonKey.includes("YOUR_SUPABASE")
+);
+const roomDb = roomDbConfigured
+  ? window.supabase.createClient(ROOM_BACKEND.url, ROOM_BACKEND.anonKey, {
+      realtime: { params: { eventsPerSecond: 10 } }
+    })
+  : null;
+
+state.roomToken = "";
+state.isRoomHost = false;
+state.participantCount = 0;
+state.remoteStats = [];
+state.roomSnapshot = null;
+state.hasSubmittedBallot = false;
+let roomChannel = null;
+let roomPollTimer = null;
+let roomSyncBusy = false;
+
+function randomRoomToken() {
+  const bytes = new Uint8Array(24);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+function safeStorageGet(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+function safeStorageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (_) {}
+}
+function tokenStorageKey(code) { return `ant_room_${String(code).toUpperCase()}_token`; }
+function setRoomMessage(message, kind = "") {
+  const el = $("#roomLiveStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("error", kind === "error");
+  el.classList.toggle("connected", kind === "connected");
+}
+function currentInviteUrl() {
+  if (!state.roomCode || !["http:", "https:"].includes(location.protocol)) return "";
+  const url = new URL(location.href);
+  url.searchParams.set("room", state.roomCode);
+  url.hash = "";
+  return url.toString();
+}
+function makeRoomQr(url) {
+  const target = $("#inviteQrCode");
+  if (!target) return;
+  target.replaceChildren();
+  if (!url) {
+    target.textContent = "Open on hosted website";
+    target.style.fontSize = "10px";
+    target.style.textAlign = "center";
+    target.style.padding = "8px";
+    return;
+  }
+  if (typeof window.QRCode !== "function") {
+    target.textContent = "QR unavailable — copy link";
+    target.style.fontSize = "10px";
+    target.style.textAlign = "center";
+    target.style.padding = "8px";
+    return;
+  }
+  target.style.padding = "0";
+  new window.QRCode(target, {
+    text: url,
+    width: 130,
+    height: 130,
+    colorDark: "#221814",
+    colorLight: "#ffffff",
+    correctLevel: window.QRCode.CorrectLevel.M
+  });
+}
+function renderHomeInvite() {
+  const count = Number(state.participantCount || (state.roomToken ? 1 : 0));
+  const expected = Number(state.groupSize || 4);
+  $("#homeParticipantCount").textContent = `${count} / ${expected} người đã tham gia`;
+  $("#homeRoomCodeBadge").textContent = `Room · ${state.roomCode || "------"}`;
+  const names = Array.from({ length: count }, (_, i) => `Player ${i + 1}`);
+  $("#homeParticipantChips").innerHTML = names.map((name, i) =>
+    `<span class="participant-chip">${i === 0 ? "●" : "○"} ${name}</span>`
+  ).join("");
+  const inviteUrl = currentInviteUrl();
+  $("#inviteLinkInput").value = inviteUrl || "Deploy this page to HTTPS to create a shareable invite link";
+  makeRoomQr(inviteUrl);
+  if (!roomDbConfigured) {
+    setRoomMessage("Realtime chưa được cấu hình. Thêm Supabase URL + anon key và chạy file SQL đi kèm.", "error");
+  } else if (!state.roomCode) {
+    setRoomMessage("Đang tạo phòng trực tuyến...", "");
+  } else if (state.roomSnapshot) {
+    setRoomMessage(state.isRoomHost
+      ? "Phòng đang hoạt động · quét QR hoặc gửi link để mời mọi người."
+      : `Đã kết nối phòng ${state.roomCode} · đang chờ chủ phòng bắt đầu.`, "connected");
+  }
+}
+function applyRoomSnapshot(snapshot, fromRealtime = false) {
+  if (!snapshot || String(snapshot.code || "").toUpperCase() !== String(state.roomCode).toUpperCase()) return;
+  state.roomSnapshot = snapshot;
+  state.participantCount = Number(snapshot.participant_count || 0);
+  state.groupSize = Number(snapshot.group_size || state.groupSize || 4);
+  state.roomStatus = snapshot.status || state.roomStatus;
+  state.remoteStats = Array.isArray(snapshot.stats) ? snapshot.stats : [];
+  if (Array.isArray(snapshot.candidates) && snapshot.candidates.length) {
+    const pilotIds = new Set(PILOT_VENUES.map(item => String(item.id)));
+    state.customCandidates = snapshot.candidates.filter(item => !pilotIds.has(String(item.id)));
+    state.selectedCandidateIds = new Set(snapshot.candidates.map(item => String(item.id)));
+  }
+  state.ballots = Array.from({ length: Number(snapshot.submitted_count || 0) }, () => ({ vetoedIds: [] }));
+  if (!fromRealtime && typeof snapshot.is_host === "boolean") state.isRoomHost = snapshot.is_host;
+  if (!fromRealtime && typeof snapshot.has_submitted === "boolean") state.hasSubmittedBallot = snapshot.has_submitted;
+  $("#groupSizeInput").value = state.groupSize;
+  syncOrderTray();
+  renderHomeInvite();
+
+  if (snapshot.phase === "voting" && Array.isArray(snapshot.candidates) && snapshot.candidates.length) {
+    if (state.hasSubmittedBallot) {
+      if (state.step !== 6 && state.step !== 7) goToStep(6);
+      renderStep5RoomStatus();
+    } else if (state.step !== 5 && state.step !== 6 && state.step !== 7) {
+      state.currentDraftVetoes = new Set();
+      renderStep4Turn();
+      goToStep(5);
+    }
+  }
+  if (snapshot.phase === "complete" || snapshot.result_ready) {
+    state.hasSubmittedBallot = true;
+    renderStep6Results();
+    if (state.step !== 7) goToStep(7);
+  }
+  if (snapshot.phase === "incomplete" || snapshot.status === "incomplete") {
+    $("#passHandoffPanel").classList.add("hidden");
+    $("#onlineRoomPanel").classList.add("hidden");
+    $("#incompleteRoomNotice").classList.remove("hidden");
+    if (state.step !== 6) goToStep(6);
+  }
+  if (state.step === 6 && snapshot.phase !== "complete") renderStep5RoomStatus();
+}
+async function roomRpc(functionName, args) {
+  if (!roomDb) throw new Error("Supabase chưa được cấu hình trong ROOM_BACKEND.");
+  const { data, error } = await roomDb.rpc(functionName, args);
+  if (error) throw error;
+  return data;
+}
+function stopRoomListeners() {
+  if (roomPollTimer) clearInterval(roomPollTimer);
+  roomPollTimer = null;
+  if (roomChannel && roomDb) roomDb.removeChannel(roomChannel);
+  roomChannel = null;
+}
+async function refreshRoomSnapshot() {
+  if (!roomDb || !state.roomCode || !state.roomToken || roomSyncBusy) return;
+  roomSyncBusy = true;
+  try {
+    const snapshot = await roomRpc("an_t_get_room", {
+      p_code: state.roomCode,
+      p_token: state.roomToken
+    });
+    applyRoomSnapshot(snapshot, false);
+  } catch (error) {
+    setRoomMessage(`Không thể tải phòng: ${error.message || error}`, "error");
+  } finally {
+    roomSyncBusy = false;
+  }
+}
+async function startRoomListeners() {
+  stopRoomListeners();
+  if (!roomDb || !state.roomCode) return;
+  roomChannel = roomDb.channel(`ant-room-${state.roomCode}`)
+    .on("postgres_changes", {
+      event: "INSERT",
+      schema: "public",
+      table: "an_t_room_events",
+      filter: `room_code=eq.${state.roomCode}`
+    }, payload => {
+      if (payload && payload.new && payload.new.snapshot) applyRoomSnapshot(payload.new.snapshot, true);
+    })
+    .subscribe(status => {
+      if (status === "SUBSCRIBED") setRoomMessage("Đang đồng bộ trực tiếp · mọi thay đổi sẽ cập nhật trên các điện thoại.", "connected");
+    });
+  // Polling fallback keeps the room usable if a network blocks WebSocket connections.
+  roomPollTimer = setInterval(refreshRoomSnapshot, 6000);
+  await refreshRoomSnapshot();
+}
+async function createOnlineRoom() {
+  if (!roomDb) {
+    renderHomeInvite();
+    return false;
+  }
+  const groupSize = Math.max(2, Math.min(12, Number(state.groupSize || 4)));
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = generateRoomCode();
+    const token = randomRoomToken();
+    try {
+      const snapshot = await roomRpc("an_t_create_room", {
+        p_code: code,
+        p_token: token,
+        p_group_size: groupSize
+      });
+      state.roomCode = code;
+      state.roomToken = token;
+      state.isRoomHost = true;
+      state.hasSubmittedBallot = false;
+      safeStorageSet(tokenStorageKey(code), token);
+      safeStorageSet("ant_host_room", JSON.stringify({ code, token }));
+      applyRoomSnapshot(snapshot, false);
+      await startRoomListeners();
+      return true;
+    } catch (error) {
+      lastError = error;
+      if (!String(error.message || "").toLowerCase().includes("duplicate")) break;
+    }
+  }
+  setRoomMessage(`Không tạo được phòng: ${lastError?.message || "Unknown error"}`, "error");
+  return false;
+}
+async function joinOnlineRoom(code) {
+  if (!roomDb) {
+    setRoomMessage("Cần cấu hình Supabase trước khi tham gia phòng trực tuyến.", "error");
+    return false;
+  }
+  const normalized = String(code || "").trim().toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(normalized)) {
+    $("#step1Error").textContent = "Mã phòng gồm 6 ký tự. Vui lòng kiểm tra lại.";
+    $("#step1Error").classList.remove("hidden");
+    return false;
+  }
+  const token = safeStorageGet(tokenStorageKey(normalized)) || randomRoomToken();
+  try {
+    const snapshot = await roomRpc("an_t_join_room", {
+      p_code: normalized,
+      p_token: token
+    });
+    state.roomCode = normalized;
+    state.roomToken = token;
+    state.mode = "online";
+    state.hasSubmittedBallot = Boolean(snapshot.has_submitted);
+    safeStorageSet(tokenStorageKey(normalized), token);
+    const url = new URL(location.href);
+    url.searchParams.set("room", normalized);
+    history.replaceState({ room: normalized }, "", url.toString());
+    $("#step1Error").classList.add("hidden");
+    applyRoomSnapshot(snapshot, false);
+    await startRoomListeners();
+    return true;
+  } catch (error) {
+    $("#step1Error").textContent = `Không thể tham gia phòng: ${error.message || error}`;
+    $("#step1Error").classList.remove("hidden");
+    return false;
+  }
+}
+async function updateOnlineGroupSize() {
+  if (!roomDb || !state.isRoomHost || !state.roomToken || !state.roomCode) return;
+  try {
+    const snapshot = await roomRpc("an_t_update_group_size", {
+      p_code: state.roomCode,
+      p_token: state.roomToken,
+      p_group_size: Math.max(2, Math.min(12, Number(state.groupSize || 4)))
+    });
+    applyRoomSnapshot(snapshot, false);
+  } catch (error) {
+    setRoomMessage(error.message || "Không thể cập nhật số người.", "error");
+  }
+}
+function serializeRoomCandidates() {
+  return getAllCandidatesWithDistance()
+    .filter(item => state.selectedCandidateIds.has(item.id))
+    .map(item => ({
+      id: String(item.id),
+      name: String(item.name || "Dish"),
+      lat: typeof item.lat === "number" ? item.lat : null,
+      lng: typeof item.lng === "number" ? item.lng : null,
+      dishTags: Array.isArray(item.dishTags) ? item.dishTags.slice(0, 10) : [],
+      dietTags: Array.isArray(item.dietTags) ? item.dietTags.slice(0, 10) : [],
+      image: typeof item.image === "string" && item.image.length < 180000 ? item.image : "",
+      amenities: item.amenities || {},
+      mapQuery: String(item.mapQuery || item.name || "")
+    }));
+}
+async function publishOnlineCandidates() {
+  if (!state.isRoomHost) {
+    setRoomMessage("Chỉ chủ phòng mới có thể bắt đầu lượt chọn món.", "error");
+    return false;
+  }
+  const candidates = serializeRoomCandidates();
+  if (!candidates.length) {
+    $("#step3Error").textContent = "Chọn ít nhất một món trước khi tiếp tục.";
+    $("#step3Error").classList.remove("hidden");
+    return false;
+  }
+  try {
+    const snapshot = await roomRpc("an_t_publish_candidates", {
+      p_code: state.roomCode,
+      p_token: state.roomToken,
+      p_candidates: candidates
+    });
+    state.hasSubmittedBallot = false;
+    applyRoomSnapshot(snapshot, false);
+    state.currentDraftVetoes = new Set();
+    renderStep4Turn();
+    goToStep(5);
+    return true;
+  } catch (error) {
+    setRoomMessage(`Không thể bắt đầu bình chọn: ${error.message || error}`, "error");
+    return false;
+  }
+}
+async function submitOnlineBallot() {
+  if (state.hasSubmittedBallot) {
+    goToStep(6);
+    renderStep5RoomStatus();
+    return;
+  }
+  try {
+    const snapshot = await roomRpc("an_t_submit_ballot", {
+      p_code: state.roomCode,
+      p_token: state.roomToken,
+      p_vetoed_ids: Array.from(state.currentDraftVetoes)
+    });
+    state.hasSubmittedBallot = true;
+    applyRoomSnapshot(snapshot, false);
+    if (snapshot.phase === "complete" || snapshot.result_ready) {
+      renderStep6Results();
+      goToStep(7);
+    } else {
+      goToStep(6);
+      renderStep5RoomStatus();
+    }
+  } catch (error) {
+    setRoomMessage(`Gửi lựa chọn thất bại: ${error.message || error}`, "error");
+  }
+}
+
+// Home invite panel: the participant count is the real server count, not the expected group size.
+// Host creates a room as soon as the page opens; a QR scan joins that exact room.
+const originalLocalSubmit = $("#submitPrivateBallotBtn").onclick;
+$("#joinRoomBtn").onclick = () => joinOnlineRoom($("#joinRoomCodeInput").value);
+$("#startDecisionBtn").onclick = async () => {
+  $("#step1Error").classList.add("hidden");
+  if (state.mode === "online") {
+    if (!roomDb || !state.isRoomHost || !state.roomToken) {
+      $("#step1Error").textContent = "Chỉ chủ phòng mới bắt đầu được. Hãy tạo phòng hoặc tham gia bằng mã phòng.";
+      $("#step1Error").classList.remove("hidden");
+      return;
+    }
+    state.groupSize = Math.max(2, Math.min(12, Number($("#groupSizeInput").value || 4)));
+    await updateOnlineGroupSize();
+  }
+  $("#step2ChoicesView").classList.add("hidden");
+  state.ballots = [];
+  state.selectedCandidateIds = new Set();
+  state.dietProfiles = [];
+  state.currentDietIndex = 0;
+  state.currentSuggestionIndex = 0;
+  state.suggestionsSubmitted = 0;
+  state.currentTurnIndex = 0;
+  state.finalistRoundActive = false;
+  state.finalistIds = null;
+  state.tieAccepted = false;
+  state.roomStatus = "open";
+  state.hasSubmittedBallot = false;
+  renderDietScreen();
+  goToStep(2);
+};
+$("#minusPeopleBtn").onclick = async () => {
+  state.groupSize = Math.max(2, (Number($("#groupSizeInput").value) || 4) - 1);
+  $("#groupSizeInput").value = state.groupSize;
+  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
+};
+$("#plusPeopleBtn").onclick = async () => {
+  state.groupSize = Math.min(12, (Number($("#groupSizeInput").value) || 4) + 1);
+  $("#groupSizeInput").value = state.groupSize;
+  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
+};
+$("#groupSizeInput").onchange = async () => {
+  state.groupSize = Math.max(2, Math.min(12, Number($("#groupSizeInput").value) || 4));
+  $("#groupSizeInput").value = state.groupSize;
+  renderHomeInvite(); syncOrderTray(); await updateOnlineGroupSize();
+};
+$("#confirmCandidatesBtn").onclick = async () => {
+  $("#step3Error").classList.add("hidden");
+  if (state.mode === "online") {
+    await publishOnlineCandidates();
+    return;
+  }
+  if (!state.selectedCandidateIds.size) {
+    $("#step3Error").textContent = "Chọn hoặc tự thêm ít nhất một món nhé.";
+    $("#step3Error").classList.remove("hidden");
+    return;
+  }
+  renderStep4Turn(); goToStep(5);
+};
+$("#beginVetoRoundBtn").onclick = async () => {
+  if (state.mode === "online") {
+    if (state.isRoomHost) await publishOnlineCandidates();
+    else if (state.roomSnapshot?.phase === "voting") { renderStep4Turn(); goToStep(5); }
+    return;
+  }
+  state.ballots = []; state.currentTurnIndex = 0; state.currentDraftVetoes = new Set();
+  renderStep4Turn(); goToStep(5);
+};
+$("#submitPrivateBallotBtn").onclick = () => {
+  if (state.mode === "online") return submitOnlineBallot();
+  if (typeof originalLocalSubmit === "function") return originalLocalSubmit();
+};
+$("#openMyOnlineBallotBtn").onclick = () => {
+  if (state.mode === "online" && !state.hasSubmittedBallot && state.roomSnapshot?.phase === "voting") {
+    state.currentDraftVetoes = new Set(); renderStep4Turn(); goToStep(5);
+  }
+};
+$("#simulateNextMemberBtn").style.display = "none";
+$("#simulateNextMemberBtn").onclick = null;
+$("#cancelStalledRoomBtn").onclick = async () => {
+  if (state.mode === "online" && state.isRoomHost) {
+    try {
+      const snapshot = await roomRpc("an_t_close_room", { p_code: state.roomCode, p_token: state.roomToken });
+      applyRoomSnapshot(snapshot, false);
+    } catch (error) { setRoomMessage(error.message || "Không thể đóng phòng.", "error"); }
+  }
+};
+function renderLiveRoomBoard() {
+  const stats = Array.isArray(state.remoteStats) && state.remoteStats.length
+    ? state.remoteStats.slice().sort((a, b) => Number(b.veto_count || 0) - Number(a.veto_count || 0))
+    : getActiveBallotCandidates().map(item => ({ ...item, veto_count: 0, hp: 100 }));
+  const visible = stats.filter(item => Number(item.hp ?? 100) > 0);
+  const top = visible[0];
+  const heading = top && Number(top.veto_count) > 0
+    ? `🔥 ${esc(top.name)} đang bị từ chối nhiều nhất (${Number(top.veto_count)})`
+    : "Chưa có lượt từ chối · danh sách đang ổn định";
+  const eliminated = stats.length - visible.length;
+  $("#liveRoomBoard").innerHTML = `<p style="margin:0 0 7px;font-size:12px;font-weight:800;color:var(--red);">${heading}</p>` +
+    (visible.length ? visible.map(item => {
+      const hp = Math.max(0, Math.min(100, Number(item.hp ?? 100)));
+      return `<div class="live-food-row"><strong>${esc(item.name)}</strong><small>${Number(item.veto_count || 0)} từ chối · ${hp}% HP</small><span class="hp-track" style="grid-column:1/-1"><span class="hp-fill" style="display:block;width:${hp}%"></span></span></div>`;
+    }).join("") : `<p style="margin:8px 0;font-weight:800;color:var(--red);">Tất cả món đã hết HP.</p>`) +
+    (eliminated ? `<small style="display:block;margin-top:8px;color:var(--ink-muted);font-weight:800;">${eliminated} món đã hết HP và bị loại khỏi bảng.</small>` : "");
+}
+function renderStep5RoomStatus() {
+  const submitted = Number(state.roomSnapshot?.submitted_count ?? state.ballots.length);
+  const joined = Number(state.participantCount || 0);
+  const expected = Number(state.groupSize || 4);
+  $("#step5Title").textContent = "Room activity · Live";
+  $("#step5Sub").textContent = "Lượt từ chối được đồng bộ trực tiếp. Chỉ tổng số ẩn danh được hiển thị.";
+  $("#step5Badge").textContent = "Ballots private";
+  $("#voteWaitCount").textContent = `${submitted} / ${expected} người đã gửi lựa chọn`;
+  $("#voteWaitProgress").style.width = `${Math.round(submitted / Math.max(1, expected) * 100)}%`;
+  $("#passHandoffPanel").classList.add("hidden");
+  $("#incompleteRoomNotice").classList.add("hidden");
+  $("#onlineRoomPanel").classList.remove("hidden");
+  $("#onlineCodeDisplay").textContent = state.roomCode;
+  $("#onlineCountDisplay").textContent = `${submitted} / ${expected} submitted · ${joined} joined`;
+  renderLiveRoomBoard();
+  const slots = [];
+  for (let i = 0; i < expected; i++) {
+    const isJoined = i < joined;
+    const done = i < submitted;
+    slots.push(`<span class="slot-pill ${done ? "submitted" : ""}">Player ${i + 1}: ${done ? "Submitted" : isJoined ? "Joined · waiting" : "Waiting to join"}</span>`);
+  }
+  $("#onlineSlotsWrap").innerHTML = slots.join("");
+  $("#openMyOnlineBallotBtn").style.display = (!state.hasSubmittedBallot && state.roomSnapshot?.phase === "voting") ? "inline-flex" : "none";
+}
+$("#restartAfterIncompleteBtn").onclick = () => {
+  state.hasSubmittedBallot = false; state.ballots = []; state.currentDraftVetoes = new Set();
+  if (state.isRoomHost) { goToStep(1); }
+  else { goToStep(1); setRoomMessage("Phòng đã đóng. Hãy xin chủ phòng một mã mới.", "error"); }
+};
+
+async function initializeRoomSync() {
+  applyTheme("mango");
+  const queryCode = new URLSearchParams(location.search).get("room");
+  if (!roomDbConfigured) {
+    if (!state.roomCode) state.roomCode = generateRoomCode();
+    state.mode = "online";
+    renderHomeInvite();
+    syncOrderTray();
+    showLanding(true);
+    return;
+  }
+  if (queryCode) {
+    state.mode = "online";
+    $("#joinRoomCodeInput").value = queryCode.toUpperCase();
+    await joinOnlineRoom(queryCode);
+  } else {
+    let savedHost = null;
+    try { savedHost = JSON.parse(safeStorageGet("ant_host_room") || "null"); } catch (_) {}
+    if (savedHost?.code && savedHost?.token) {
+      try {
+        state.roomCode = String(savedHost.code).toUpperCase();
+        state.roomToken = savedHost.token;
+        const snapshot = await roomRpc("an_t_get_room", { p_code: state.roomCode, p_token: state.roomToken });
+        state.isRoomHost = Boolean(snapshot.is_host);
+        applyRoomSnapshot(snapshot, false);
+        await startRoomListeners();
+      } catch (_) { await createOnlineRoom(); }
+    } else {
+      await createOnlineRoom();
+    }
+  }
+  renderHomeInvite();
+  syncOrderTray();
+  if (location.hash && location.hash !== "#home" && location.hash !== "#start") {
+    const route = { "#diet": 2, "#suggestions": 3, "#waiting-dishes": 4, "#shortlist": 5, "#waiting-votes": 6, "#winner": 7 };
+    if (route[location.hash]) goToStep(route[location.hash], true); else showLanding(true);
+  } else showLanding(true);
+  // Re-apply server phase after landing so refreshing a ballot/waiting/result page restores the room state.
+  if (state.roomSnapshot) applyRoomSnapshot(state.roomSnapshot, false);
+}
+
+$("#copyInviteLinkBtn").onclick = async () => {
+  const link = $("#inviteLinkInput").value;
+  if (!link || !/^https?:\/\//.test(link)) {
+    $("#inviteCopyStatus").textContent = "Host this page on HTTPS before copying a room link.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(link);
+    $("#inviteCopyStatus").textContent = "Copied!";
+  } catch (_) {
+    $("#inviteLinkInput").select();
+    try { document.execCommand("copy"); $("#inviteCopyStatus").textContent = "Copied!"; }
+    catch (error) { $("#inviteCopyStatus").textContent = "Copy was blocked by this browser."; }
+  }
+};
+
+initializeRoomSync().catch(error => {
+  setRoomMessage(`Room initialization error: ${error.message || error}`, "error");
+  renderHomeInvite();
+  syncOrderTray();
+  showLanding(true);
+});
+</script>
+</body>
+</html>
