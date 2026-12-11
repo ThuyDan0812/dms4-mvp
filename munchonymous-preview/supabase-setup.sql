@@ -61,6 +61,36 @@ alter table public.mn_menu_submissions enable row level security;
 alter table public.mn_ballots enable row level security;
 alter table public.mn_room_events enable row level security;
 
+-- Public food-photo bucket. Upload access is scoped to a participant token in a live room.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('mn-food-photos','mn-food-photos',true,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+
+create or replace function public.mn_can_upload_photo(p_object_name text)
+returns boolean language sql stable security definer set search_path = public
+as $
+  select exists(
+    select 1
+    from public.mn_participants p
+    join public.mn_rooms r on r.code=p.room_code
+    where p.room_code=split_part(p_object_name,'/',1)
+      and p.token=split_part(p_object_name,'/',2)
+      and r.phase='lobby'
+      and r.expires_at > now()
+  );
+$;
+revoke all on function public.mn_can_upload_photo(text) from public;
+grant execute on function public.mn_can_upload_photo(text) to anon,authenticated;
+
+drop policy if exists mn_food_photos_public_read on storage.objects;
+create policy mn_food_photos_public_read on storage.objects
+  for select to anon,authenticated using(bucket_id='mn-food-photos');
+drop policy if exists mn_food_photos_participant_upload on storage.objects;
+create policy mn_food_photos_participant_upload on storage.objects
+  for insert to anon,authenticated
+  with check(bucket_id='mn-food-photos' and public.mn_can_upload_photo(name));
+
+
 revoke all on public.mn_rooms from anon, authenticated;
 revoke all on public.mn_participants from anon, authenticated;
 revoke all on public.mn_menu_submissions from anon, authenticated;
